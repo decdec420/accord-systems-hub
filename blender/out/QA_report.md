@@ -1,8 +1,8 @@
 # QA report - 2012 Honda Accord LX sedan Blender master
 
-**Milestone reached: A complete; B at blockout fidelity (every major assembly placed, panels operable); C started (sourced cutaways for timing/balancer, 5AT gear-train order, axles and exhaust sensors - explanatory geometry).** This is a visual learning reference, not certified CAD, machining or repair data. No owner photos or measurements were supplied, so nothing is `measured` or `seen` on your car yet.
+**Milestone reached: A complete. B: the exterior silhouette is now TRACED from Honda's 4-door body dimension drawing (CHARM, about +/-5 mm: profile, plan, greenhouse, door cuts, lamps). Interior, engine bay and chassis are still blockout fidelity. C started (sourced cutaways for timing/balancer, 5AT gear-train order, axles and exhaust sensors, crank/piston/brake-disc dimensions from CHARM spec tables).** This is a visual learning reference, not certified CAD, machining or repair data. No owner photos or measurements were supplied, so nothing is `measured` or `seen` on your car yet.
 
-Build: Blender 4.5.17 LTS headless, 528 tagged parts, 626 objects, 665 explode drivers, build 6.9 s, total incl. renders/exports 48.2 s.
+Build: Blender 4.5.17 LTS headless, 528 tagged parts, 626 objects, 665 explode drivers, build 6.7 s, total incl. renders/exports 44.5 s.
 
 ## 1. Measured (model) vs target dimensions
 
@@ -10,20 +10,20 @@ Measured from evaluated mesh vertices in Blender (`outputs.measure`). Targets: o
 
 | Dimension | Model | Target | Delta | Target source |
 |---|---:|---:|---:|---|
-| overall_length_mm | 4950.0 | 4950.0 | -0.0 | OM412 |
-| body_width_mm (mirrors excluded) | 1847.0 | 1847.0 | -0.0 | OM412 |
+| overall_length_mm | 4950.0 | 4950.0 | +0.0 | OM412 |
+| body_width_mm (mirrors excluded) | 1847.0 | 1847.0 | +0.0 | OM412 |
 | overall_height_mm (roof) | 1475.0 | 1475.0 | +0.0 | OM412 |
 | wheelbase_mm (L side) | 2800.0 | 2800.0 | -0.0 | OM412 |
 | front_track_mm | 1590.0 | 1590.0 | +0.0 | OM412 note 1 (LX) |
 | rear_track_mm | 1590.0 | 1590.0 | +0.0 | OM412 note 1 (LX) |
-| tire_outer_diameter_mm (unloaded design) | 664.4 | 664.4 | +0.0 | DERIVED from P215/60R16 |
+| tire_outer_diameter_mm (unloaded design) | 664.4 | 664.4 | -0.0 | DERIVED from P215/60R16 |
 | tire_section_width_mm | 215.0 | 215.0 | +0.0 | P215/60R16 nominal |
-| front_overhang_mm | 985.0 | 985.0 | +0.0 | APPROX target (not published) |
-| rear_overhang_mm | 1165.0 | 1165.0 | -0.0 | APPROX target (not published) |
-| width_incl_mirrors_mm | 2155.0 | - | - | no source - measure |
-| lowest_body_panel_z_mm | 180.0 | - | - | no source - measure ground clearance |
+| front_overhang_mm | 1017.4 | 1017.4 | +0.0 | APPROX target (not published) |
+| rear_overhang_mm | 1132.6 | 1132.6 | +0.0 | APPROX target (not published) |
+| width_incl_mirrors_mm | 2064.8 | - | - | no source - measure |
+| lowest_body_panel_z_mm | 118.2 | - | - | no source - measure ground clearance |
 
-Zero deltas on L/W/H/wheelbase/track are **by construction** (the loft is built to these anchors), not an independent check of shape. Front/rear overhang, static tire radius (316 mm), mirror width and ground clearance are unsourced estimates.
+Zero deltas on L/W/H/wheelbase/track are **by construction**. Overhangs, wheel-centre height (311 mm), mirror width and the lowest body line come from the traced factory drawing (about +/-5 mm). The side-ortho overlay draws that traced outline in green over the render as an independent visual check. Track is 1,590 per OM/HN, but CHARM's design spec says 1,580 for 16-in wheels (conflict recorded).
 
 ## 2. Per-system inventory (geometry status)
 
@@ -31,7 +31,7 @@ Zero deltas on L/W/H/wheelbase/track are **by construction** (the loft is built 
 
 | System | dimensioned | approximate | placeholder | schematic | evidence: oem_documented / approximate / unknown |
 |---|---:|---:|---:|---:|---|
-| Brakes | 0 | 12 | 17 | 10 | 35 / 4 / 0 |
+| Brakes | 4 | 8 | 17 | 10 | 35 / 4 / 0 |
 | Cabin | 0 | 26 | 30 | 2 | 57 / 1 / 0 |
 | Closures | 0 | 22 | 12 | 0 | 27 / 7 / 0 |
 | Cooling | 0 | 1 | 4 | 0 | 5 / 0 / 0 |
@@ -69,19 +69,19 @@ Triangle-overlap (BVH) of every closure and its children against fixed exterior,
 
 | Closure | Pose | Angle (deg) | Touching pairs | Penetrating pairs | Penetrations |
 |---|---|---:|---:|---:|---|
-| hood | closed | 0 | 4 | 2 | EXT-HOOD x EXT-HEADLAMP-L-LENS (2 crossing tri pairs); EXT-HOOD x EXT-HEADLAMP-R-LENS (5 crossing tri pairs) |
+| hood | closed | 0 | 4 | 4 | EXT-HOOD x EXT-FENDER-FL (1 crossing tri pairs); EXT-HOOD x EXT-FENDER-FR (1 crossing tri pairs); EXT-HOOD x EXT-HEADLAMP-L-LENS (3 crossing tri pairs) |
 | hood | open | -48.0 | 0 | 0 | - |
-| trunk | closed | 0 | 1 | 1 | EXT-TRUNKLID x EXT-BADGE-H-R (8 crossing tri pairs) |
+| trunk | closed | 0 | 1 | 1 | EXT-TRUNKLID x EXT-TAILLAMP-L-LENS (2 crossing tri pairs) |
 | trunk | open | 62.0 | 0 | 0 | - |
-| fuel | closed | 0 | 0 | 0 | - |
+| fuel | closed | 0 | 1 | 0 | - |
 | fuel | open | -80.0 | 0 | 0 | - |
-| door_front_L | closed | 0 | 5 | 3 | EXT-DOOR-FL x EXT-ROCKER-L (6 crossing tri pairs); EXT-DOOR-FL x EXT-COWL-TOP (6 crossing tri pairs); EXT-DOOR-FL x EXT-APILLAR-L (29 crossing tri pairs) |
+| door_front_L | closed | 0 | 9 | 9 | EXT-DOOR-FL-SASH x EXT-FENDER-FL (23 crossing tri pairs); EXT-DOOR-FL x EXT-FENDER-FL (3 crossing tri pairs); EXT-DOOR-FL-LATCH x EXT-ROCKER-L (8 crossing tri pairs) |
 | door_front_L | open | -66.0 | 0 | 0 | - |
-| door_rear_L | closed | 0 | 0 | 0 | - |
+| door_rear_L | closed | 0 | 2 | 1 | EXT-DOOR-RL-LATCH x CAB-DOORCARD-RL (4 crossing tri pairs) |
 | door_rear_L | open | -70.0 | 0 | 0 | - |
-| door_front_R | closed | 0 | 5 | 3 | EXT-DOOR-FR x EXT-ROCKER-R (6 crossing tri pairs); EXT-DOOR-FR x EXT-COWL-TOP (6 crossing tri pairs); EXT-DOOR-FR x EXT-APILLAR-R (29 crossing tri pairs) |
+| door_front_R | closed | 0 | 9 | 8 | EXT-DOOR-FR-SASH x EXT-FENDER-FR (23 crossing tri pairs); EXT-DOOR-FR x EXT-FENDER-FR (3 crossing tri pairs); EXT-DOOR-FR-LATCH x EXT-ROCKER-R (8 crossing tri pairs) |
 | door_front_R | open | 66.0 | 0 | 0 | - |
-| door_rear_R | closed | 0 | 1 | 0 | - |
+| door_rear_R | closed | 0 | 2 | 1 | EXT-DOOR-RR-LATCH x CAB-DOORCARD-RR (4 crossing tri pairs) |
 | door_rear_R | open | 70.0 | 0 | 0 | - |
 
 All open poses are free of penetration. The remaining closed-pose crossings are small blockout seams: hood edge vs headlamp lens tops, the trunk lid vs the rear emblem placeholder, and front doors where the belt line meets the A-pillar and the cowl. Opening angles are **illustrative**. No hinge travel or check-strap data was sourced. Steering is derived: +/-460.8 deg wheel = 2.56 turns lock to lock, road wheel ~35.2 deg via a linear 13.08:1 ratio. The real rack is variable ratio.
@@ -96,17 +96,17 @@ All open poses are free of penetration. The remaining closed-pose crossings are 
 
 | GLB | Size (KB) | Meshes | Nodes with part_id | All meshes tagged | Bbox = blend (1 mm) | Orientation | Animations | Glass/lens alpha, transmission |
 |---|---:|---:|---:|---|---|---|---:|---|
-| accord_exterior_light.glb | 3994 | 130 | 143 | True | True | {'nose_is_plus_x': True, 'roof_is_plus_z': True, 'width_is_y': True} | 9 | 0.28/0.9, 0.25/0.95 |
-| sys_10_exterior.glb | 3584 | 94 | 101 | True | - | - | 7 | 0.28/0.9, 0.25/0.95 |
+| accord_exterior_light.glb | 4185 | 126 | 139 | True | True | {'nose_is_plus_x': True, 'roof_is_plus_z': True, 'width_is_y': True} | 9 | 0.28/0.9, 0.25/0.95 |
+| sys_10_exterior.glb | 3775 | 90 | 97 | True | - | - | 7 | 0.28/0.9, 0.25/0.95 |
 | sys_20_structure.glb | 42 | 24 | 24 | True | - | - | 0 | - |
 | sys_30_cabin.glb | 198 | 60 | 61 | True | - | - | 0 | - |
 | sys_40_engine.glb | 153 | 40 | 41 | True | - | - | 0 | - |
 | sys_45_engine_cutaway_timing.glb | 313 | 73 | 75 | True | - | - | 0 | - |
 | sys_50_transaxle_axles.glb | 66 | 18 | 18 | True | - | - | 0 | - |
 | sys_55_transaxle_explanatory.glb | 346 | 30 | 31 | True | - | - | 0 | - |
-| sys_60_chassis.glb | 1346 | 106 | 112 | True | - | - | 2 | - |
-| sys_70_underbody_systems.glb | 111 | 35 | 35 | True | - | - | 0 | - |
-| sys_80_schematic_overlays.glb | 202 | 25 | 25 | True | - | - | 0 | - |
+| sys_60_chassis.glb | 1347 | 106 | 112 | True | - | - | 2 | - |
+| sys_70_underbody_systems.glb | 109 | 35 | 35 | True | - | - | 0 | - |
+| sys_80_schematic_overlays.glb | 219 | 29 | 29 | True | - | - | 0 | - |
 
 glTF is Y-up: Blender (x, y, z) -> glTF (x, z, -y), so the driver side is glTF -Z. Lamp *assemblies* (lens, housing, reflector) export as meshes. No glTF light sources are exported. File sizes above are measured. **No phone or frame-rate test was run.** Draco compression was not enabled.
 

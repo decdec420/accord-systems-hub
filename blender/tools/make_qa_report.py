@@ -14,8 +14,9 @@ L = []
 w = L.append
 
 w("# QA report - 2012 Honda Accord LX sedan Blender master\n")
-w("**Milestone reached: A complete; B at blockout fidelity (every major assembly placed, panels operable); C started "
-  "(sourced cutaways for timing/balancer, 5AT gear-train order, axles and exhaust sensors - explanatory geometry).** "
+w("**Milestone reached: A complete. B: the exterior silhouette is now TRACED from Honda's 4-door body dimension drawing "
+  "(CHARM, about +/-5 mm: profile, plan, greenhouse, door cuts, lamps). Interior, engine bay and chassis are still blockout fidelity. C started "
+  "(sourced cutaways for timing/balancer, 5AT gear-train order, axles and exhaust sensors, crank/piston/brake-disc dimensions from CHARM spec tables).** "
   "This is a visual learning reference, not certified CAD, machining or repair data. No owner photos or measurements were "
   "supplied, so nothing is `measured` or `seen` on your car yet.\n")
 w(f"Build: Blender 4.5.17 LTS headless, {log['parts']} tagged parts, {log['objects']} objects, {log['explode_drivers']} explode drivers, "
@@ -28,8 +29,10 @@ for k, v in meas.items():
     t = "-" if v["target"] is None else f"{v['target']:.1f}"
     dlt = "-" if v["delta"] is None else f"{v['delta']:+.1f}"
     w(f"| {k} | {v['measured']:.1f} | {t} | {dlt} | {v['source']} |")
-w("\nZero deltas on L/W/H/wheelbase/track are **by construction** (the loft is built to these anchors), not an independent "
-  "check of shape. Front/rear overhang, static tire radius (316 mm), mirror width and ground clearance are unsourced estimates.\n")
+w("\nZero deltas on L/W/H/wheelbase/track are **by construction**. Overhangs, wheel-centre height (311 mm), mirror width and "
+  "the lowest body line come from the traced factory drawing (about +/-5 mm). The side-ortho overlay draws that traced outline in green "
+  "over the render as an independent visual check. Track is 1,590 per OM/HN, but CHARM's design spec says 1,580 for 16-in wheels "
+  "(conflict recorded).\n")
 
 w("## 2. Per-system inventory (geometry status)\n")
 w("`dimensioned` = sized from a sourced number; `approximate` = right part/place, shape estimated; `placeholder` = envelope only; "

@@ -146,24 +146,24 @@ def build_internals(M, root):
     ys = [yb0 + 0.06 + PITCH / 2 + i * PITCH - 0.02 for i in range(4)]
     throw = D.STROKE / 2
     angles = [0, math.pi, math.pi, 0]  # 1&4 together, 2&3 opposite (inline-4 flat-plane crank)
-    crank = child(C.cyl("Crankshaft main journal line", 0.028, 0.46, (0, -0.02, 0), axis="Y", material=M["steel_bare"]), root)
+    crank = child(C.cyl("Crankshaft main journal line", D.CRANK_MAIN_D / 2, 0.46, (0, -0.02, 0), axis="Y", material=M["steel_bare"]), root)
     C.tag(crank, "INT-CRANK", "Crankshaft", "Engine", "40.3_Engine_Internals_Cutaway", "C", "oem_documented", "approximate",
-          ("OM412", "DERIVED"), "Throw radius 49.5 mm = stroke 99 / 2 (sourced); journal sizes/webs APPROX", "Forged steel",
+          ("OM412", "DERIVED"), "Throw radius 49.5 mm = stroke 99 / 2; main journals 55.0 mm (CH_SPEC_ENGINE); webs/counterweights APPROX", "Forged steel",
           "Rotating assembly", layer="explanatory", limit="Webs/counterweights simplified", explode=(0, 0, -0.35))
     for i, (y, a) in enumerate(zip(ys, angles)):
         px, pz = throw * math.sin(a), -throw * math.cos(a) if a else throw
         pz = throw * math.cos(a)
         web = child(C.box(f"Crank throw #{i + 1}", (0.05, 0.035, 0.11), (0, y, pz / 2), material=M["steel_bare"]), root)
-        pin = child(C.cyl(f"Crankpin #{i + 1}", 0.024, 0.04, (0, y, pz), axis="Y", material=M["steel_bare"]), root)
+        pin = child(C.cyl(f"Crankpin #{i + 1}", D.CRANK_PIN_D / 2, 0.04, (0, y, pz), axis="Y", material=M["steel_bare"]), root)
         rod_len = 0.152  # APPROX (not sourced here)
         pist_z = pz + math.sqrt(max(rod_len ** 2 - 0, 0))
         rod = child(C.tube(f"Connecting rod #{i + 1}", [(0, y, pz), (0, y, pist_z)], 0.012, E, poly=True), root)
-        pist = child(C.cyl(f"Piston #{i + 1}", D.BORE / 2 - 0.0005, 0.055, (0, y, pist_z + 0.01), material=M["alu_cast"]), root)
+        pist = child(C.cyl(f"Piston #{i + 1}", D.PISTON_D / 2, 0.055, (0, y, pist_z + 0.01), material=M["alu_cast"]), root)
         bore = child(C.cyl(f"Cylinder bore #{i + 1} (liner outline)", D.BORE / 2 + 0.003, 0.20, (0, y, 0.17), material=M["approx_shell"]), root)
         for o, pid, nm, ev, gm, lm in ((web, f"INT-THROW-{i + 1}", f"Crank throw {i + 1}", "approximate", "schematic", "Web shape explanatory"),
-                                       (pin, f"INT-CRANKPIN-{i + 1}", f"Crankpin {i + 1}", "oem_documented", "approximate", "Pin diameter APPROX"),
+                                       (pin, f"INT-CRANKPIN-{i + 1}", f"Crankpin {i + 1} (48.0 mm)", "oem_documented", "approximate", "Pin diameter 48.0 mm sourced (CH_SPEC_ENGINE)"),
                                        (rod, f"INT-ROD-{i + 1}", f"Connecting rod {i + 1}", "oem_documented", "schematic", "Rod length 152 mm NOT sourced (explanatory)"),
-                                       (pist, f"INT-PISTON-{i + 1}", f"Piston {i + 1} (87 mm)", "oem_documented", "approximate", "Diameter sourced 87 mm; crown/skirt simplified"),
+                                       (pist, f"INT-PISTON-{i + 1}", f"Piston {i + 1} (86.98 mm skirt)", "oem_documented", "approximate", "Skirt 86.98 mm sourced (CH_SPEC_ENGINE); crown/skirt shape simplified"),
                                        (bore, f"INT-BORE-{i + 1}", f"Cylinder {i + 1} bore outline", "oem_documented", "approximate", "Bore 87 mm sourced; spacing 93 mm APPROX")):
             C.tag(o, pid, nm, "Engine", "40.3_Engine_Internals_Cutaway", "C", ev, gm, ("OM412",), f"Cylinder {i + 1} (#1 at chain/right end). TDC shown for 1 & 4.",
                   M["steel_bare"].name, "Rotating assembly", layer="explanatory", limit=lm, explode=(0, 0, -0.35 if "THROW" in pid or "PIN" in pid else 0.45))
@@ -443,7 +443,7 @@ def build_exhaust(M, root):
     mf.scale = (1.4, 1, 0.75)
     C.tag(mf, "EXH-MUFFLER", "Muffler", "Exhaust", "70.1_Exhaust_Emissions", "C", "oem_documented", "approximate", ("HPN_EXH", "CH_EXH_LOC"),
           "HPN 'Muffler, Exhaust'", "Aluminised steel", "Exhaust", limit="Size/orientation APPROX", explode=(-0.3, 0, -0.35))
-    tp = C.tube("Tailpipe + finisher", [(-3.70, -0.48, 0.30), (-3.97, -0.52, 0.27)], 0.03, M["chrome"])
+    tp = C.tube("Tailpipe + finisher", [(-3.70, -0.48, 0.30), (D.X_REAR - 0.01, -0.52, 0.27)], 0.03, M["chrome"])
     C.tag(tp, "EXH-FINISHER", "Exhaust finisher / tailpipe", "Exhaust", "70.1_Exhaust_Emissions", "R", "oem_documented", "placeholder",
           ("HPN_EXH",), "HPN 'Finisher, Exhaust' (single)", "Stainless/chrome", "Exhaust",
           limit="EXIT SIDE UNVERIFIED (placed right) - rear photo needed", explode=(-0.5, 0, -0.35))

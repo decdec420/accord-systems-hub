@@ -2,13 +2,13 @@
  "overall_length_mm": {
   "measured": 4950.0,
   "target": 4950.0,
-  "delta": -0.0,
+  "delta": 0.0,
   "source": "OM412"
  },
  "body_width_mm (mirrors excluded)": {
   "measured": 1847.0,
   "target": 1847.0,
-  "delta": -0.0,
+  "delta": 0.0,
   "source": "OM412"
  },
  "overall_height_mm (roof)": {
@@ -38,7 +38,7 @@
  "tire_outer_diameter_mm (unloaded design)": {
   "measured": 664.4,
   "target": 664.4,
-  "delta": 0.0,
+  "delta": -0.0,
   "source": "DERIVED from P215/60R16"
  },
  "tire_section_width_mm": {
@@ -48,25 +48,25 @@
   "source": "P215/60R16 nominal"
  },
  "front_overhang_mm": {
-  "measured": 985.0,
-  "target": 985.0,
+  "measured": 1017.4,
+  "target": 1017.4000000000001,
   "delta": 0.0,
   "source": "APPROX target (not published)"
  },
  "rear_overhang_mm": {
-  "measured": 1165.0,
-  "target": 1165.0000000000005,
-  "delta": -0.0,
+  "measured": 1132.6,
+  "target": 1132.6000000000004,
+  "delta": 0.0,
   "source": "APPROX target (not published)"
  },
  "width_incl_mirrors_mm": {
-  "measured": 2155.0,
+  "measured": 2064.8,
   "target": null,
   "delta": null,
   "source": "no source - measure"
  },
  "lowest_body_panel_z_mm": {
-  "measured": 180.0,
+  "measured": 118.2,
   "target": null,
   "delta": null,
   "source": "no source - measure ground clearance"

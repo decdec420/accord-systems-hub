@@ -123,19 +123,20 @@ def build_brakes(M):
         front = key[0] == "F"
         yc = sgn * D.TRACK_F / 2
         r = (D.ROTOR_F_D if front else D.ROTOR_R_D) / 2
-        th = 0.028 if front else 0.010
+        th = D.ROTOR_F_T if front else D.ROTOR_R_T
         y_rot = yc - sgn * 0.065
         if front:
             rot = C.revolve(f"Front rotor {key}", [(0.085, -th / 2), (r, -th / 2), (r, -0.004), (0.10, -0.004), (0.10, 0.004),
                                                     (r, 0.004), (r, th / 2), (0.085, th / 2)], axis="Y", seg=64, material=M["iron"], close=False)
-            note = "Ventilated 11.1 in (HN2012); thickness APPROX 28 mm; vane geometry simplified to a cooling gap"
+            note = ("Ventilated 11.1 in (HN2012); thickness 28.0 mm = NISSIN spec (CH_SPEC_BRAKE). If your car has AKEBONO "
+                    "calipers the disc is 23.0 mm. Vanes simplified to a cooling gap")
         else:
             rot = C.revolve(f"Rear rotor {key}", [(0.085, -th / 2), (r, -th / 2), (r, th / 2), (0.085, th / 2)], axis="Y", seg=64,
                             material=M["iron"])
-            note = "Solid 11.1 in (HN2012); thickness APPROX 10 mm"
+            note = "Solid 11.1 in (HN2012); thickness 9.0 mm (CH_SPEC_BRAKE)"
         rot.location = (xc, y_rot, D.WHEEL_Z)
         C.tag(rot, f"CHS-ROTOR-{key}", f"{'Front ventilated' if front else 'Rear solid'} brake rotor", "Brakes", "60.4_Brakes", side,
-              "oem_documented", "approximate", ("HN2012",), note, "Cast iron", f"Brake corner {key}", limit=note, explode=(0, sgn * 0.35, 0))
+              "oem_documented", "dimensioned", ("HN2012", "CH_SPEC_BRAKE"), note, "Cast iron", f"Brake corner {key}", limit=note, explode=(0, sgn * 0.35, 0))
         hat = C.cyl(f"Rotor hat {key}", 0.088, 0.04, (xc, y_rot + sgn * 0.02, D.WHEEL_Z), axis="Y", material=M["iron"])
         C.tag(hat, f"CHS-ROTORHAT-{key}", "Rotor hat / hub face", "Brakes", "60.4_Brakes", side, "approximate", "approximate", ("NONE",),
               "", "Cast iron", f"Brake corner {key}", limit="Hat depth APPROX", explode=(0, sgn * 0.35, 0))
@@ -164,16 +165,16 @@ def build_brakes(M):
               ("HN2012",), "ABS/VSA standard (HN2012)", "Plastic/sensor", f"Brake corner {key}", limit="Position on knuckle APPROX",
               explode=(0, sgn * 0.3, -0.1))
     # Master cylinder + booster on firewall, driver side (OM342: brake fluid black cap at left rear of bay)
-    bst = C.cyl("Brake booster", 0.125, 0.16, (-0.70, 0.45, 0.83), axis="X", material=M["steel"])
+    bst = C.cyl("Brake booster", 0.125, 0.16, (-0.42, 0.45, 0.80), axis="X", material=M["steel"])
     C.tag(bst, "CHS-BOOSTER", "Brake booster (vacuum)", "Brakes", "60.4_Brakes", "L", "oem_documented", "approximate",
           ("OM342",), "Identity: HPN brake_master_cylinder_master_power; location left rear of bay (OM p.342 brake fluid)", "Steel",
           "Brake hydraulics", limit="Diameter/position APPROX", explode=(0.3, 0.2, 0.4))
-    mc = C.cyl("Master cylinder", 0.03, 0.18, (-0.56, 0.45, 0.85), axis="X", material=M["alu_cast"])
-    res = C.box("Brake fluid reservoir (black cap)", (0.08, 0.10, 0.06), (-0.56, 0.45, 0.91), material=M["reservoir"])
+    mc = C.cyl("Master cylinder", 0.03, 0.18, (-0.26, 0.45, 0.82), axis="X", material=M["alu_cast"])
+    res = C.box("Brake fluid reservoir (black cap)", (0.08, 0.10, 0.06), (-0.26, 0.45, 0.88), material=M["reservoir"])
     for o, pid, nm in ((mc, "CHS-MASTERCYL", "Brake master cylinder"), (res, "CHS-BRAKE-RES", "Brake fluid reservoir")):
         C.tag(o, pid, nm, "Brakes", "60.4_Brakes", "L", "oem_documented", "approximate", ("OM342",), "OM p.342 brake fluid (black cap)",
               "Aluminium / PP", "Brake hydraulics", limit="Position APPROX", explode=(0.3, 0.2, 0.4))
-    vsa = C.box("VSA modulator-control unit", (0.14, 0.12, 0.12), (-0.45, 0.62, 0.62), material=M["alu_dark"], bevel=0.01)
+    vsa = C.box("VSA modulator-control unit", (0.14, 0.12, 0.12), (-0.30, 0.64, 0.62), material=M["alu_dark"], bevel=0.01)
     C.tag(vsa, "CHS-VSA", "ABS/VSA modulator-control unit", "Brakes", "60.4_Brakes", "L", "oem_documented", "placeholder",
           ("HN2012",), "Identity: HPN vsa_modulator; VSA standard on LX (HN2012)", "Aluminium block", "Brake hydraulics",
           limit="LOCATION UNVERIFIED (placeholder in left rear bay) - photo needed", explode=(0.3, 0.3, 0.4))
@@ -255,7 +256,7 @@ def build_suspension_steering(M):
         tr = C.tube("Tie rod", [(-0.30, sgn * 0.33, 0.30), (-0.13, sgn * (D.TRACK_F / 2 - 0.15), 0.31)], 0.011, M["steel"], poly=True)
         C.tag(tr, f"STR-TIEROD-{_side(sgn)}", "Tie rod + end", "Steering", "60.3_Steering", _side(sgn), "oem_documented", "schematic",
               ("NONE",), "Identity: HPN p_s_gear_box", "Steel", "Steering gear", limit="Outer pickup APPROX", explode=(0, sgn * 0.2, -0.3))
-    col = C.tube("Steering column + intermediate shaft", [(-0.30, 0.38, 0.32), (-0.62, 0.38, 0.55), (-0.95, 0.37, 0.80), (-1.18, 0.37, 0.92)], 0.022, M["steel"], poly=True)
+    col = C.tube("Steering column + intermediate shaft", [(-0.30, 0.38, 0.32), (-0.50, 0.38, 0.50), (-0.95, 0.37, 0.80), (-1.18, 0.37, 0.92)], 0.022, M["steel"], poly=True)
     C.tag(col, "STR-COLUMN", "Steering column (tilt/telescopic) + joint shaft", "Steering", "60.3_Steering", "L", "oem_documented",
           "schematic", ("HN2012",), "HN2012: tilt & telescopic column", "Steel", "Steering column",
           limit="Path through firewall SCHEMATIC", explode=(0.2, 0, 0.3))
@@ -293,7 +294,7 @@ def build_structure(M):
     items = [
         ("STR-FLOOR", "Front/rear floor pan", (-1.70, 0, 0.20), (2.5, 1.55, 0.004)),
         ("STR-TUNNEL", "Centre tunnel", (-1.45, 0, 0.27), (1.9, 0.26, 0.15)),
-        ("STR-FIREWALL", "Firewall / dash lower panel", (-0.66, 0, 0.62), (0.006, 1.40, 0.70)),
+        ("STR-FIREWALL", "Firewall / dash lower panel", (-0.50, 0, 0.62), (0.006, 1.40, 0.70)),
         ("STR-RADSUPPORT", "Front bulkhead / radiator support", (0.73, 0, 0.55), (0.05, 1.30, 0.45)),
         ("STR-BUMPERBEAM-F", "Front bumper beam (reinforcement)", (0.90, 0, 0.47), (0.06, 1.35, 0.10)),
         ("STR-BUMPERBEAM-R", "Rear bumper beam (reinforcement)", (-3.86, 0, 0.52), (0.06, 1.35, 0.10)),

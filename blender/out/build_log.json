@@ -1,5 +1,5 @@
 {
- "build_seconds": 6.9,
+ "build_seconds": 6.7,
  "parts": 528,
  "objects": 626,
  "explode_drivers": 665,
@@ -52,36 +52,36 @@
   }
  },
  "manifest_rows": 528,
- "blend_bytes": 4028296,
+ "blend_bytes": 4167741,
  "exports": {
   "accord_exterior_light.glb": {
    "collections": [
     "10_EXTERIOR",
     "60.1_Wheels_Tires"
    ],
-   "objects": 143,
-   "bytes": 4090096
+   "objects": 139,
+   "bytes": 4285304
   },
   "sys_10_exterior.glb": {
    "collections": [
     "10_EXTERIOR"
    ],
-   "objects": 101,
-   "bytes": 3670008
+   "objects": 97,
+   "bytes": 3865220
   },
   "sys_20_structure.glb": {
    "collections": [
     "20_STRUCTURE"
    ],
    "objects": 24,
-   "bytes": 42868
+   "bytes": 42852
   },
   "sys_30_cabin.glb": {
    "collections": [
     "30_CABIN"
    ],
    "objects": 61,
-   "bytes": 202864
+   "bytes": 202844
   },
   "sys_40_engine.glb": {
    "collections": [
@@ -99,7 +99,7 @@
     "40.5_Engine_Cutaway_Shells"
    ],
    "objects": 75,
-   "bytes": 320260
+   "bytes": 320732
   },
   "sys_50_transaxle_axles.glb": {
    "collections": [
@@ -107,7 +107,7 @@
     "50.2_Front_Axles"
    ],
    "objects": 18,
-   "bytes": 68016
+   "bytes": 68020
   },
   "sys_55_transaxle_explanatory.glb": {
    "collections": [
@@ -121,22 +121,22 @@
     "60_CHASSIS"
    ],
    "objects": 112,
-   "bytes": 1378720
+   "bytes": 1379116
   },
   "sys_70_underbody_systems.glb": {
    "collections": [
     "70_UNDERBODY_SYSTEMS"
    ],
    "objects": 35,
-   "bytes": 113824
+   "bytes": 111560
   },
   "sys_80_schematic_overlays.glb": {
    "collections": [
     "80_SCHEMATIC_OVERLAYS"
    ],
-   "objects": 25,
-   "bytes": 206376
+   "objects": 29,
+   "bytes": 224364
   }
  },
- "total_seconds": 48.2
+ "total_seconds": 44.5
 }

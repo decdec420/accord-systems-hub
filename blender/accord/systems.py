@@ -26,7 +26,7 @@ def build(M):
     _t(pump, "FUEL-PUMP", "Fuel pump module (in tank)", "70.2_Fuel_EVAP", "C", "oem_documented", "placeholder", ("NONE",),
        "CHARM 'Fuel Tank Unit Removal/Installation' exists for this car", "Plastic/steel", "Fuel system", "Position APPROX",
        system="Fuel", explode=(0, 0, -0.3))
-    fill = C.tube("Fuel filler pipe", [(-2.20, 0.35, 0.38), (-2.70, 0.65, 0.55), (-3.05, 0.84, 0.88), (-3.10, 0.87, 0.93)], 0.025, M["steel"])
+    fill = C.tube("Fuel filler pipe", [(-2.20, 0.35, 0.38), (-2.55, 0.65, 0.55), (-2.82, 0.84, 0.86), (-2.87, 0.88, 0.92)], 0.025, M["steel"])
     _t(fill, "FUEL-FILLER", "Fuel filler pipe + cap adapter", "70.2_Fuel_EVAP", "L", "oem_documented", "schematic", ("CH_FUELDOOR", "OM290"),
        "Ends at driver-side fuel door (OM p.290); cap adapter + tethered cap (CHARM)", "Steel/rubber", "Fuel system",
        "Path SCHEMATIC", system="Fuel", explode=(0, 0.3, -0.3))
@@ -72,20 +72,20 @@ def build(M):
     schematic("Washer hose (schematic)", [(0.70, -0.72, 0.70), (0.3, -0.5, 0.86), (-0.40, -0.2, 0.93)], "SCH-WASHER", "Washer",
               "Reservoir -> hood nozzles", M, blue=True, r=0.003)
     # ---------------- HVAC (behind dash) ----------------
-    hv = C.box("HVAC unit (heater core / evaporator)", (0.30, 0.60, 0.30), (-0.95, 0.0, 0.70), material=M["approx_shell"], bevel=0.02)
+    hv = C.box("HVAC unit (heater core / evaporator)", (0.30, 0.60, 0.30), (-0.72, 0.0, 0.70), material=M["approx_shell"], bevel=0.02)
     _t(hv, "HVAC-UNIT", "Heater/evaporator unit", "70.3_Cooling_AC_HVAC", "C", "oem_documented", "placeholder", ("HN2012",),
        "Identity: HPN heater_blower. LX = manual A/C with air filtration (HN2012)", "PP/aluminium", "HVAC",
        "Envelope behind centre stack; true shape not sourced", system="HVAC", explode=(0, 0, 0.6))
-    bl = C.cyl("Blower motor", 0.09, 0.12, (-0.95, -0.42, 0.62), material=M["black_plastic"])
+    bl = C.cyl("Blower motor", 0.09, 0.12, (-0.72, -0.42, 0.62), material=M["black_plastic"])
     _t(bl, "HVAC-BLOWER", "Blower motor", "70.3_Cooling_AC_HVAC", "R", "oem_documented", "placeholder", ("NONE",),
        "Identity: HPN heater_blower; passenger side typical (unverified)", "PP", "HVAC", "Position APPROX", system="HVAC", explode=(0, -0.3, 0.6))
-    filt = C.box("Dust and pollen filter", (0.03, 0.22, 0.20), (-0.95, -0.30, 0.62), material=M["cloth"])
+    filt = C.box("Dust and pollen filter", (0.03, 0.22, 0.20), (-0.72, -0.30, 0.62), material=M["cloth"])
     _t(filt, "HVAC-FILTER", "Dust and pollen (cabin) filter", "70.3_Cooling_AC_HVAC", "R", "oem_documented", "placeholder", ("HN2012",),
        "HN2012 air-filtration system; OM p.368 maintenance item", "Media", "HVAC", "Position APPROX", system="HVAC", explode=(0, -0.3, 0.6))
     for i, (nm, end) in enumerate((("Centre vent duct", (-1.03, 0.0, 0.93)), ("Driver side vent duct", (-1.02, 0.65, 0.92)),
                                    ("Passenger side vent duct", (-1.02, -0.65, 0.92)), ("Defrost duct", (-0.88, 0.0, 0.98)),
                                    ("Floor duct (front)", (-1.10, 0.25, 0.40)))):
-        schematic(nm + " (schematic)", [(-0.95, 0.0, 0.80), ((-0.95 + end[0]) / 2, end[1] * 0.5, (0.85 + end[2]) / 2), end],
+        schematic(nm + " (schematic)", [(-0.72, 0.0, 0.80), ((-0.72 + end[0]) / 2, end[1] * 0.5, (0.85 + end[2]) / 2), end],
                   f"SCH-HVAC-DUCT-{i + 1}", "HVAC", "HVAC unit -> outlet", M, blue=True, r=0.02)
     # ---------------- Electrical ----------------
     bat = C.box("12V battery", (0.20, 0.17, 0.19), (0.48, 0.42, 0.55), material=M["battery"], bevel=0.008)

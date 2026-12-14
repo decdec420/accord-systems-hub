@@ -14,6 +14,8 @@ idx = {r["file"]: r for r in json.load(open(os.path.join(rd, "render_index.json"
 meas = json.load(open(os.path.join(out, "measurements.json")))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from accord import datums as D  # noqa: E402  (pure-Python module, no bpy import)
+from accord import profile_data as PD  # noqa: E402  traced Honda body drawing (CH_BODYSPEC)
+TRACE = (0, 150, 60)
 
 MAG, CYA, BLK = (220, 0, 160), (0, 140, 170), (20, 20, 20)
 try:
@@ -83,7 +85,10 @@ def side(d, f, im):
     label(d, f(-1.6, 0, H + 0.06), f"Height target 1475 / model {m('overall_height_mm (roof)'):.0f} mm")
     label(d, f(-0.9, 0, -0.03), f"Wheelbase target 2800 / model {m('wheelbase_mm (L side)'):.0f} mm", CYA)
     label(d, f(XF - 0.2, 0, H + 0.2), f"Length target 4950 / model {m('overall_length_mm'):.0f} mm")
-    label(d, f(XF - 0.1, 0, 1.15), f"Front overhang {m('front_overhang_mm'):.0f} (APPROX)", BLK, SMALL)
+    label(d, f(XF - 0.1, 0, 1.15), f"Front overhang {m('front_overhang_mm'):.0f} (traced 1017)", BLK, SMALL)
+    d.line([f(x, 0, z) for x, z in PD.SIDE_TOP], fill=TRACE, width=2)
+    d.line([f(x, 0, z) for x, z in PD.SIDE_BOTTOM if z > 0.05], fill=TRACE, width=2)
+    label(d, f(-3.6, 0, 1.6), "Green = Honda factory drawing outline (CHARM Body Specifications 4-Door)", TRACE, SMALL)
 
 
 def front(d, f, im):
@@ -108,6 +113,8 @@ def top(d, f, im):
     for x in (0.0, D.X_RA):
         line(d, f, (x, -1.0, 0), (x, 1.0, 0), CYA, 2)
     label(d, f(-2.2, HW + 0.12, 0), f"Length 4950 x width 1847 target; model {m('overall_length_mm'):.0f} x {m('body_width_mm (mirrors excluded)'):.0f}")
+    for sg in (1, -1):
+        d.line([f(x, sg * hw, 0) for x, hw in PD.PLAN_HALF_WIDTH], fill=TRACE, width=2)
 
 
 made = [overlay("ortho_side_left.png", side), overlay("ortho_front.png", front), overlay("ortho_rear.png", front), overlay("ortho_top.png", top)]

@@ -383,10 +383,16 @@ def boolean(ob, cutter, op="DIFFERENCE", apply=True, solver="EXACT"):
 
 
 def solidify(ob, t, offset=-1.0, apply=True):
+    if ob.type == "MESH":
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        bmesh.ops.dissolve_degenerate(bm, dist=2e-4, edges=bm.edges[:])
+        bm.to_mesh(ob.data)
+        bm.free()
     m = ob.modifiers.new("solid", "SOLIDIFY")
     m.thickness = t
     m.offset = offset
-    m.use_even_offset = True
+    m.use_even_offset = False   # even-offset spikes on near-degenerate faces (windshield-base band)
     if apply:
         apply_modifiers(ob)
     return ob

@@ -60,6 +60,33 @@ These CHARM pages were indexed but **not yet read**. Their geometry stays unveri
 cooling-system and intake-air location indexes (downloaded, not yet applied), the A/T component location index,
 A/T power flow, subframe, wheel-alignment table, under-hood fuse box, EVAP/PCV location art, and the whole body section.
 
+### Added in revision 2: factory body drawing and spec tables (CHARM)
+
+| ID | Exact CHARM page | Used | Establishes |
+|---|---|---|---|
+| CH_BODYSPEC | [Specifications › Mechanical Specifications › Body Specifications (4-Door)](https://charm.li/Honda/2012/Accord%20L4-2.4L/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Body%20Specifications%20%284-Door%29/) | Honda's dimensioned side, top, front and rear drawing of the **U.S. 4-door** (printed 4,950 / 2,800 / 1,847 / 1,475 mm). `tools/trace_charm_body.py` traces it; only the numbers are stored (`accord/profile_data.py`). | **The drawing is to scale**: length and wheelbase calibrations agree within 0.005 % (4.4236 vs 4.4234 mm/px). Traced at about ±5 mm: front overhang **1,017 mm**, rear **1,133 mm**, roof/hood/deck centre profile, underside line, plan width, windshield −0.31→−1.12 m, backlight −2.63→−3.36 m, belt height 0.94→1.07 m, belt half-width ~0.80 m, roof rail ~0.64 m, door cuts, B-pillar, swept headlamp, wrap-around tail lamp, fuel door, mirror (2,065 mm mirror-to-mirror after width normalisation), handle positions, wheel-centre height 0.311 m. |
+| CH_DESIGNSPEC | [Design Specifications](https://charm.li/Honda/2012/Accord%20L4-2.4L/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Design%20Specifications/) | table | L/W/H/WB as above; GVWR LX 1,950 kg. **Track 1,580 mm on 16-in wheels and 1,590 mm on 17-in. This CONFLICTS with OM p.412 and HN2012, which give LX 1,590.** The model keeps 1,590 because two documents agree. A tape measurement of your car decides it. |
+| CH_SPEC_BRAKE | [Brake Disc Specification(s)](https://charm.li/Honda/2012/Accord%20L4-2.4L/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Brakes%20and%20Traction%20Control/System%20Specifications/Brake%20Disc%20Specification%28s%29/) | table | Front disc **28.0 mm (NISSIN) or 23.0 mm (AKEBONO)**. Two OEM suppliers, and yours is unverified; the model uses 28.0. Rear disc 9.0 mm. |
+| CH_SPEC_ENGINE | [Engine › System Specifications](https://charm.li/Honda/2012/Accord%20L4-2.4L/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Engine/System%20Specifications/) | crankshaft, connecting rod, block, piston and valve tables | 5 main journals 55.0 mm, rod journals 48.0 mm, big-end bore 51.0 mm, bore 87.01 mm, piston skirt 86.98 mm, valve stems 5.48 / 5.455 mm. Applied to the cutaway crank and pistons. |
+| CH_SPEC_AT | [A/T Clutch Specification(s)](https://charm.li/Honda/2012/Accord%20L4-2.4L/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Automatic%20Transmission%2FTransaxle/Clutch%20Specification%28s%29/) | table | Friction disc 1.94 mm; steel plates 1.6 mm (1st, 3rd) and 2.0 mm (2nd, 4th, 5th); end plates 2.1–3.4 mm. **Plate counts are not given.** |
+
+**What CHARM cannot provide:** surface/CAD geometry, panel creases, interior trim shapes, hose and harness routing,
+or anything about your car's current condition. Cross-sections between the traced outlines, the interior,
+the engine-bay layout and the chassis links are still approximate (see QA report).
+
+### Third-party drawings and models checked (revision 2)
+
+- [getoutlines: 2009 Honda Accord VIII Sedan (free, CC BY 4.0)](https://getoutlines.com/blueprints/7540/2009-honda-accord-viii-sedan-blueprints): **rejected, wrong car.**
+  It is the European/Japanese Accord (CU2, sold in the U.S. as the Acura TSX). It has the Euro grille, and its wheelbase-to-length
+  ratio is 0.574 (2,705/4,710) against 0.566 for yours (2,800/4,950). Tracing it would mix in another model's body.
+- [the-blueprints.com Accord sedan 2008–2012 vector set](https://the-blueprints.com/vectordrawings/show/20127/honda_accord_sedan) (~€22) and getoutlines
+  custom CP1 U.S. sedan (~$23): **paid, not acquired** (your rule). The free Honda factory drawing above replaces them.
+- 3D models: 2008–12 Accord sedans on [CGTrader](https://www.cgtrader.com/3d-models/car/car/honda-accord-2011-82a27dcf-9dfc-4554-91fd-10927b67088e),
+  [RenderHub](https://www.renderhub.com/bug-irl/honda-accord-sedan-2009) and [3DCADBrowser](https://www.3dcadbrowser.com/3d-model/honda-accord-sedan-v6-2011) are paid or
+  have unclear licences (one is a V6). A [3D Warehouse "2011 Accord/Inspire Sedan"](https://embed-3dwarehouse-classic.sketchup.com/model/5973afc979049405f63ee8a34069b7c5/2011-Honda-AccordInspire-Sedan-North-America-Asia)
+  needs a Trimble sign-in, so it was not downloaded. If you download it yourself, I can check its licence and origin and use it as a
+  shape reference against the factory outline.
+
 ## Variant checks
 
 | Question | Status | Evidence |
@@ -68,7 +95,7 @@ A/T power flow, subframe, wheel-alignment table, under-hood fuse box, EVAP/PCV l
 | 2.4 L K24Z2 4-cylinder, not V6 | ✔ | OM/HN 4-cylinder columns; CHARM "Accord L4-2.4L". The engine code is not printed in these sources. "K24Z2" comes from your request. |
 | 5AT, not MT | ✔ | MT-only entries excluded (clutch fluid, M/T transaxle pages) |
 | LX, not LX-P/SE/EX/EX-L | ✔ | LX-only facts: steel wheels + full covers, 62.6 in track, non-heated mirrors, driver-only auto window, 160 W 1CD audio |
-| 2011–12 face-lift front/rear vs 2008–10 | **unverified** | No front or rear photo yet. The grille and lamp lens graphics are placeholders. |
+| 2011–12 face-lift front/rear vs 2008–10 | partly | Lamp outlines and overall length (4,950 = 2011–12) come from the factory drawing; grille detail is still a placeholder. |
 | **Emissions: PZEV (KL?) vs ULEV-2 (KA?)** | **UNCONFIRMED** | HN2012: AT 4-cylinder cars are PZEV in CA/ZEV states. OM gives different plugs per variant. CHARM splits head/timing pages. The repo catalog is **KL**. The KA/KL ↔ ULEV/PZEV mapping is *inferred* from KL having no V6. **Confirm from the under-hood emission label (PZEV or not) or your plug part number.** |
 | Replaced parts | owner notes | Starter, intake hose (air flow tube) and secondary HO₂S are shown yellow. Brand and appearance are unknown. |
 | Replacement CV axles | **not assumed installed** | Factory-pattern axles are modelled, and the manifest notes "purchased, installation not confirmed". |

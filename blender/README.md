@@ -1,7 +1,8 @@
 # 2012 Honda Accord LX sedan: Blender master + virtual teardown
 
-U.S. LX sedan, LHD, FWD, 2.4 L K24Z2 i-VTEC, 5-speed automatic. **Status: Milestone A complete. Milestone B is at
-blockout fidelity, and Milestone C has started.** See `out/QA_report.md`. This is a learning reference, not certified CAD
+U.S. LX sedan, LHD, FWD, 2.4 L K24Z2 i-VTEC, 5-speed automatic. **Status: Milestone A complete. The exterior silhouette is
+traced from Honda's own 4-door body dimension drawing (CHARM). Interior, engine bay and chassis are still blockout, and
+Milestone C has started.** See `out/QA_report.md`. This is a learning reference, not certified CAD
 or repair data.
 
 ## Deliverables (`out/`)
@@ -36,6 +37,8 @@ python3 tools/postprocess.py ./out
 python3 tools/make_qa_report.py ./out
 ```
 
+`accord/profile_data.py` holds the traced factory outline. To regenerate it, save the drawing from the CHARM page named in
+`tools/trace_charm_body.py` and run `python3 tools/trace_charm_body.py <drawing.png>`.
 `--no-render` and `--no-export` skip those stages. A full run takes about 1 minute on 4 CPU cores. The build is
 deterministic: part IDs are written in the code, not generated, so they stay stable between builds and exports.
 Edit dimensions in `accord/datums.py`. Every value there names its source or is marked APPROX.

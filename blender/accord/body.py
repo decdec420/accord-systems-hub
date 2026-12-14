@@ -5,6 +5,7 @@ The silhouette is a FACTORY-DIMENSION BLOCKOUT: overall L/W/H, wheelbase, track 
 centres are sourced; the profile curves between them are approximations awaiting
 your square-on photos.  Every panel is tagged geometry_status='approximate'.
 """
+import bisect
 import math
 import bmesh
 import bpy
@@ -43,7 +44,7 @@ class Curve:
             return self.y[0]
         if x >= xs[-1]:
             return self.y[-1]
-        i = max(j for j in range(len(xs) - 1) if xs[j] <= x)
+        i = bisect.bisect_right(xs, x) - 1
         h = self.h[i]
         t = (x - xs[i]) / h
         h00, h10 = 2 * t ** 3 - 3 * t ** 2 + 1, t ** 3 - 2 * t ** 2 + t
@@ -53,32 +54,58 @@ class Curve:
 
 XF, XR = D.X_FRONT, D.X_REAR
 HW = D.BODY_WIDTH / 2
+from . import profile_data as PD
 
-# Side-profile and plan curves (APPROX shape; endpoints/extremes are sourced).
-Z_TOP = Curve([(XF, 0.60), (0.965, 0.69), (0.935, 0.765), (0.90, 0.805), (0.80, 0.835), (0.50, 0.87), (0.10, 0.915),
-               (-0.30, 0.955), (-0.56, 0.985), (-0.62, 0.99), (-1.0, 1.0), (-3.25, 1.04), (-3.32, 1.062),
-               (-3.55, 1.072), (-3.78, 1.066), (-3.88, 1.05), (-3.925, 1.00), (-3.952, 0.88), (XR, 0.72)])
-Z_SH = Curve([(XF, 0.58), (0.965, 0.67), (0.935, 0.745), (0.90, 0.785), (0.80, 0.80), (0.50, 0.835), (0.10, 0.88),
-              (-0.30, 0.925), (-0.56, 0.96), (-0.70, 0.985), (-1.6, 1.005), (-2.6, 1.03), (-3.25, 1.04),
-              (-3.55, 1.05), (-3.78, 1.045), (-3.88, 1.03), (-3.925, 0.985), (-3.952, 0.87), (XR, 0.71)])
-Z_BOT = Curve([(XF, 0.24), (0.92, 0.205), (0.75, 0.20), (0.45, 0.215), (0.20, 0.215), (-0.40, 0.19), (-0.60, 0.18),
-               (-2.20, 0.18), (-2.45, 0.20), (-3.20, 0.22), (-3.70, 0.225), (-3.90, 0.25), (XR, 0.30)])
-W = Curve([(XF, 0.70), (0.975, 0.775), (0.955, 0.83), (0.92, 0.868), (0.86, 0.895), (0.72, 0.913), (0.45, 0.921),
-           (0.20, HW), (-3.30, HW), (-3.55, 0.919), (-3.75, 0.909), (-3.87, 0.892), (-3.93, 0.862), (XR, 0.80)])
+# Greenhouse stations and cuts TRACED from Honda's 4-door body dimension drawing (CHARM "Body Specifications
+# (4-Door)", ~4.4 mm/px, +/-5 mm) - see tools/trace_charm_body.py and references.md (CH_BODYSPEC).
+GH_X0, GH_X1 = -0.31, -3.36                # windshield base / backlight base at the centreline
+X_WS_TOP, X_BL_TOP = -1.12, -2.63          # windshield header / backlight header
+X_B_PILLAR = (-1.64, -1.72)                # front door rear edge / rear door front edge
+X_FDOOR_F = -0.46                          # front door front edge at the belt
+X_RDOOR_R = -2.71                          # rear door rear edge above the arch kick
+X_RDOOR_KICK = -2.44                       # rear door rear edge below the kick (follows the arch)
+Z_DOOR_BOTTOM = 0.25                       # door bottom edge (rocker below)
+ARCH_R = 0.372                             # wheel-arch opening radius (traced)
+CROWN = 0.070                              # roof crown, rail -> centre (rear view trace)
 
-# Greenhouse (glass + pillars + roof).
-GH_X0, GH_X1 = -0.60, -3.31
-Z_ROOF = Curve([(GH_X0, 0.995), (-0.80, 1.105), (-1.00, 1.215), (-1.20, 1.325), (-1.40, 1.418), (-1.55, 1.456),
-                (-1.75, 1.471), (-1.95, D.HEIGHT), (-2.30, 1.471), (-2.62, 1.448), (-2.82, 1.395), (-3.02, 1.26),
-                (-3.18, 1.145), (GH_X1, 1.058)])
-Y_RAIL = Curve([(GH_X0, 0.79), (-1.0, 0.735), (-1.55, 0.655), (-1.9, 0.636), (-2.55, 0.632), (-2.85, 0.65),
-                (-3.10, 0.70), (GH_X1, 0.76)])
-CROWN = 0.048
-X_WS_TOP, X_BL_TOP = -1.55, -2.82          # windshield header / backlight header
-X_B_PILLAR = (-1.585, -1.655)              # front door rear edge / rear door front edge (APPROX)
-X_FDOOR_F = -0.52                          # front door front edge at belt (APPROX)
-X_RDOOR_R = -2.64                          # rear door rear edge above the arch kick (APPROX)
-ARCH_R = 0.372                             # wheel-arch opening radius (APPROX)
+_top_pts = [p for p in PD.SIDE_TOP]
+_bot_pts = [p for p in PD.SIDE_BOTTOM if p[1] > 0.05]
+_SIDE = Curve(_top_pts)
+W = Curve([(x, min(hw, HW)) for x, hw in PD.PLAN_HALF_WIDTH])
+Z_BOT = Curve(_bot_pts)
+# Belt (window sill) height and half-width: traced at stations from the side and top views
+BELT_Z = Curve([(GH_X0, 0.945), (-0.53, 0.937), (-1.06, 0.963), (-1.65, 0.998), (-2.12, 1.024), (-2.65, 1.042), (GH_X1, 1.07)])
+BELT_HW = Curve([(GH_X0, 0.80), (-0.80, 0.805), (-1.10, 0.815), (-1.70, 0.807), (-2.00, 0.80), (-2.30, 0.79), (-2.60, 0.775),
+                 (-2.90, 0.765), (GH_X1, 0.78)])
+Y_RAIL = Curve([(GH_X0, 0.79), (-0.40, 0.77), (-0.70, 0.70), (-1.10, 0.645), (-1.70, 0.635), (-2.30, 0.64), (-2.63, 0.655),
+                (-2.90, 0.675), (GH_X1, 0.72)])
+_BL = 0.12  # blend length into/out of the cabin zone
+
+
+def _cabin_w(x):
+    if x > GH_X0 + _BL or x < GH_X1 - _BL:
+        return 0.0
+    a = min(1.0, max(0.0, (GH_X0 + _BL - x) / _BL))
+    b = min(1.0, max(0.0, (x - (GH_X1 - _BL)) / _BL))
+    return min(a, b)
+
+
+def top_factor(x):
+    c = _cabin_w(x)
+    return (1 - c) * 0.958 + c * min(0.958, BELT_HW(x) / max(W(x), 1e-3))
+
+
+def Z_SH(x):
+    c = _cabin_w(x)
+    return (1 - c) * (_SIDE(x) - 0.025) + c * BELT_Z(x)
+
+
+def Z_TOP(x):
+    return Z_SH(x) if GH_X1 + 0.01 < x < GH_X0 - 0.01 else _SIDE(x)
+
+
+Z_ROOF = _SIDE
+
 
 NS, NT = 22, 16                            # samples on side / on top per half-section
 
@@ -96,12 +123,13 @@ def stations():
 def lower_section(x):
     w, zb, zs, zt = W(x), Z_BOT(x), Z_SH(x), Z_TOP(x)
     pts = []
-    side_prof = Curve([(0.0, 0.945), (0.12, 0.985), (0.45, 1.0), (0.80, 0.992), (0.94, 0.975), (1.0, 0.958)])
+    tf = top_factor(x)
+    side_prof = Curve([(0.0, 0.94), (0.12, 0.985), (0.40, 1.0), (0.62, 1.0), (0.78, 0.99), (0.90, (0.99 + tf) / 2 + 0.004), (1.0, tf)])
     for i in range(NS):
         u = i / (NS - 1)
         uu = 0.5 - 0.5 * math.cos(math.pi * u)
         pts.append((w * side_prof(uu), zb + uu * (zs - zb)))
-    y0 = w * 0.958
+    y0 = w * tf
     for j in range(1, NT + 1):
         v = j / NT
         y = y0 * (1 - v) ** 0.85
@@ -148,7 +176,7 @@ def build_lower_skin():
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     # remove the cabin "lid" between cowl and deck (the greenhouse sits there)
     kill = [f for f in bm.faces if GH_X1 + 0.01 < f.calc_center_median().x < GH_X0 - 0.005
-            and abs(f.calc_center_median().y) < W(f.calc_center_median().x) * 0.945]
+            and abs(f.calc_center_median().y) < W(f.calc_center_median().x) * top_factor(f.calc_center_median().x) - 0.012]
     bmesh.ops.delete(bm, geom=kill, context="FACES")
     return bm
 
@@ -163,7 +191,7 @@ def build_greenhouse_skin():
     grid = []
     NSG, NTG = 12, 16
     for x in xs:
-        y0, z0 = W(x) * 0.958, Z_SH(x)
+        y0, z0 = W(x) * top_factor(x), Z_SH(x)
         zr = Z_ROOF(x)
         yr = min(Y_RAIL(x), y0 - 0.005)
         zrr = max(zr - CROWN, z0 + 0.002)
@@ -263,11 +291,13 @@ def _plane_z(z):
 
 
 # Hood/fender seam: vertical plane, |y| = 0.74 at the cowl narrowing to 0.66 at the nose (APPROX)
+HOOD_X_REAR = -0.275                        # hood rear edge (just ahead of the windshield base, traced)
+HOOD_K = (0.66 - 0.72) / (0.85 - HOOD_X_REAR)
+HOOD_A = 0.72 - HOOD_K * HOOD_X_REAR          # hood seam: |y| = HOOD_A + HOOD_K * x
+
+
 def hood_y(x):
-    return 0.735 + (0.655 - 0.735) * (x - (-0.56)) / (0.90 - (-0.56))
-
-
-HOOD_K = (0.655 - 0.735) / (0.90 + 0.56)
+    return HOOD_A + HOOD_K * x
 
 
 def door_front_s(x, z):
@@ -275,55 +305,59 @@ def door_front_s(x, z):
     return x + 0.05 * z - (X_FDOOR_F + 0.0475)
 
 
+HL_D = 0.62 + 0.32 * 0.87                    # headlamp lower edge: z + 0.32 x = HL_D (rises toward the rear tip)
+TL_D = 0.75 + 0.333 * 3.78                   # tail lamp lower edge: z - 0.333 x = TL_D (rises toward the front tip)
+
+
 def lower_classify(p):
     x, y, z = p
     ay = abs(y)
     sgn = "L" if y >= 0 else "R"
-    top = z > Z_SH(x) - 0.012 and ay < W(x) * 0.95
+    top = z > Z_SH(x) - 0.012 and ay < W(x) * top_factor(x) - 0.005
     cabin = GH_X1 < x < GH_X0
-    # hood (planar boundaries only)
-    if x > -0.565 and ay < hood_y(x) and z > 0.70 and (z > 0.785 or x < 0.80):
+    if x > HOOD_X_REAR and ay < hood_y(x) and z > 0.70 and (z > 0.785 or x < 0.80):
         return "hood"
-    # headlamp opening: front corner box not taken by the hood
-    if 0.60 < x < XF - 0.03 and ay > 0.40 and z > 0.63:
+    # swept headlamp (traced: x +0.30..+0.87, lower edge rising to the rear)
+    if 0.30 < x < XF - 0.02 and ay > 0.50 and z + 0.32 * x > HL_D:
         return "headlamp_" + sgn
     if x + 0.25 * z > 0.655 and z < 0.66:
         return "bumper_front"
     if x > 0.86 and z < 0.80:
         return "bumper_front"
-    if x < -3.70 and ay > 0.62 and 0.80 < z < 1.03:
+    # wrap-around tail lamp (traced: x -3.33..rear face, z 0.75..0.97)
+    if x < -3.33 and ay > 0.55 and z - 0.333 * x > TL_D and z < 0.97:
         return "taillamp_" + sgn
     if x < GH_X1 - 0.005 and ay < 0.70 and z > 0.80:
         return "trunk_lid"
     if x + 0.5 * z < -3.21 and z < 0.80:
         return "bumper_rear"
-    if y > 0 and -3.20 < x < -3.02 and 0.86 < z < 1.0:
+    if y > 0 and -2.97 < x < -2.77 and 0.85 < z < 0.99:   # fuel door, driver side (traced)
         return "fuel_door"
-    if -0.62 < x <= -0.565 and top:
+    if GH_X0 - 0.01 < x <= HOOD_X_REAR and top:
         return "cowl_top"
     if door_front_s(x, z) > 0:
         return "fender_" + sgn
-    if z > 0.30 and (cabin or not top):
+    if z > Z_DOOR_BOTTOM and (cabin or not top):
         if X_B_PILLAR[0] < x:
             return "door_front_" + sgn
-        lim_r = X_RDOOR_R if z > 0.66 else -2.395
+        lim_r = X_RDOOR_R if z > 0.66 else X_RDOOR_KICK
         if lim_r < x < X_B_PILLAR[1]:
             return "door_rear_" + sgn
-    if x < -2.39 and (not top or ay >= 0.70):
-        lim_r = X_RDOOR_R if z > 0.66 else -2.395
-        if x <= lim_r or z <= 0.30:
+    if x < X_RDOOR_KICK + 0.005 and (not top or ay >= 0.70):
+        lim_r = X_RDOOR_R if z > 0.66 else X_RDOOR_KICK
+        if x <= lim_r or z <= Z_DOOR_BOTTOM:
             return "quarter_" + sgn
     return "rocker_body_" + sgn
 
 
 LOWER_PLANES = [
-    _plane_x(-0.565), _plane_z(0.70), _plane_z(0.785), _plane_x(0.80), _plane_x(0.60), _plane_x(XF - 0.03), _plane_z(0.63),
-    ((1, 0, 0.25), 0.655), _plane_z(0.66), _plane_x(0.86), _plane_z(0.80), _plane_x(-3.70), _plane_z(1.03),
-    _plane_x(GH_X1 - 0.005), ((1, 0, 0.5), -3.21), ((1, 0, 0), -3.20), ((1, 0, 0), -3.02), _plane_z(0.86), _plane_z(1.0),
-    ((1, 0, 0.05), X_FDOOR_F + 0.0475), _plane_z(0.30), _plane_x(X_B_PILLAR[0]), _plane_x(X_B_PILLAR[1]), _plane_x(X_RDOOR_R),
-    _plane_x(-2.395), _plane_x(-2.39), _plane_x(-0.62),
-    ((0, 1, 0), 0.70), ((0, -1, 0), 0.70), ((0, 1, 0), 0.62), ((0, -1, 0), 0.62), ((0, 1, 0), 0.40), ((0, -1, 0), 0.40),
-    ((-HOOD_K, 1, 0), 0.735 + HOOD_K * 0.56), ((-HOOD_K, -1, 0), 0.735 + HOOD_K * 0.56),
+    _plane_x(HOOD_X_REAR), _plane_z(0.70), _plane_z(0.785), _plane_x(0.80), _plane_x(0.30), _plane_x(XF - 0.02),
+    ((0.32, 0, 1), HL_D), ((1, 0, 0.25), 0.655), _plane_z(0.66), _plane_x(0.86), _plane_z(0.80), _plane_x(-3.33),
+    ((-0.333, 0, 1), TL_D), _plane_z(0.97), _plane_x(GH_X1 - 0.005), ((1, 0, 0.5), -3.21), _plane_x(-2.97), _plane_x(-2.77),
+    _plane_z(0.85), _plane_z(0.99), ((1, 0, 0.05), X_FDOOR_F + 0.0475), _plane_z(Z_DOOR_BOTTOM), _plane_x(X_B_PILLAR[0]),
+    _plane_x(X_B_PILLAR[1]), _plane_x(X_RDOOR_R), _plane_x(X_RDOOR_KICK), _plane_x(X_RDOOR_KICK + 0.005), _plane_x(GH_X0 - 0.01),
+    ((0, 1, 0), 0.70), ((0, -1, 0), 0.70), ((0, 1, 0), 0.55), ((0, -1, 0), 0.55), ((0, 1, 0), 0.50), ((0, -1, 0), 0.50),
+    ((-HOOD_K, 1, 0), HOOD_A), ((-HOOD_K, -1, 0), HOOD_A),
 ]
 
 
@@ -338,7 +372,7 @@ def _line_plane(p1, p2):
 
 
 def _belt(x):
-    return Z_SH(-0.70) + (Z_SH(-2.62) - Z_SH(-0.70)) * (x + 0.70) / (-2.62 + 0.70)
+    return BELT_Z(-0.45) + (BELT_Z(-2.70) - BELT_Z(-0.45)) * (x + 0.45) / (-2.70 + 0.45)
 
 
 def _zrr(x):
@@ -346,17 +380,18 @@ def _zrr(x):
 
 
 GH = {}
+X_GLASS_F = -0.48           # front door glass front corner (traced)
+X_QTR = (-2.43, -2.45, -2.69)  # rear door glass rear edge / divider / fixed quarter glass rear edge (traced)
 
 
 def _gh_setup():
-    GH["belt"] = _line_plane((-0.70, _belt(-0.70) + 0.012), (-2.62, _belt(-2.62) + 0.012))
-    GH["a_line"] = _line_plane((-0.64, _belt(-0.64) + 0.004), (-1.53, _zrr(-1.53) - 0.004))
-    GH["a_glass"] = _line_plane((-0.74, _belt(-0.74) + 0.012), (-1.50, _zrr(-1.50) - 0.036))
-    GH["roof_f"] = _line_plane((-1.45, _zrr(-1.45) - 0.036), (-1.585, _zrr(-1.585) - 0.036))
-    GH["roof_r"] = _line_plane((-1.68, _zrr(-1.68) - 0.036), (-2.50, _zrr(-2.50) - 0.036))
-    GH["c_line"] = _line_plane((-2.50, _zrr(-2.50) - 0.004), (-2.64, _belt(-2.64) + 0.15))
+    GH["belt"] = _line_plane((-0.45, _belt(-0.45) + 0.012), (-2.70, _belt(-2.70) + 0.012))
+    GH["a_line"] = _line_plane((-0.40, _belt(-0.40) + 0.004), (-1.10, _zrr(-1.10) - 0.004))
+    GH["a_glass"] = _line_plane((-0.50, _belt(-0.50) + 0.012), (-1.08, _zrr(-1.08) - 0.036))
+    GH["roof_f"] = _line_plane((-1.05, _zrr(-1.05) - 0.036), (X_B_PILLAR[0], _zrr(X_B_PILLAR[0]) - 0.036))
+    GH["roof_r"] = _line_plane((X_B_PILLAR[1], _zrr(X_B_PILLAR[1]) - 0.036), (-2.45, _zrr(-2.45) - 0.036))
+    GH["c_line"] = _line_plane((-2.45, _zrr(-2.45) - 0.004), (X_RDOOR_R, _belt(X_RDOOR_R) + 0.10))
     x0, x1 = GH_X0, X_WS_TOP
-    GH["ws_side"] = ((-(Y_RAIL(x1) - Y_RAIL(x0)) / (x1 - x0), 1, 0), None)
     k = (Y_RAIL(x1) - Y_RAIL(x0)) / (x1 - x0)
     GH["ws_k"], GH["ws_c"] = k, Y_RAIL(x0) - 0.05 - k * x0
     x0, x1 = X_BL_TOP, GH_X1
@@ -384,11 +419,11 @@ def gh_classify(p):
     if x > X_B_PILLAR[0] and not _below(GH["a_line"], p):
         return "a_pillar_" + sgn
     above_belt = not _below(GH["belt"], p)
-    if X_B_PILLAR[0] + 0.025 < x < -0.70 and above_belt and _below(GH["a_glass"], p) and _below(GH["roof_f"], p):
+    if X_B_PILLAR[0] + 0.025 < x < X_GLASS_F and above_belt and _below(GH["a_glass"], p) and _below(GH["roof_f"], p):
         return "glass_front_" + sgn
-    if -2.50 < x < X_B_PILLAR[1] - 0.03 and above_belt and _below(GH["roof_r"], p):
+    if X_QTR[0] < x < X_B_PILLAR[1] - 0.03 and above_belt and _below(GH["roof_r"], p):
         return "glass_rear_" + sgn
-    if -2.62 < x <= -2.50 and above_belt and _below(GH["c_line"], p) and _below(GH["roof_r"], p):
+    if X_QTR[2] < x <= X_QTR[1] and above_belt and _below(GH["c_line"], p) and _below(GH["roof_r"], p):
         return "glass_rear_fixed_" + sgn
     if X_B_PILLAR[1] <= x <= X_B_PILLAR[0]:
         return "b_pillar_" + sgn
@@ -402,8 +437,8 @@ def gh_classify(p):
 def _gh_planes():
     _gh_setup()
     ps = [_plane_x(X_WS_TOP), _plane_x(X_BL_TOP), _plane_x(X_B_PILLAR[0]), _plane_x(X_B_PILLAR[1]), _plane_x(X_B_PILLAR[1] - 0.03),
-          _plane_x(X_B_PILLAR[0] + 0.025),
-          _plane_x(-2.50), _plane_x(-2.62), _plane_x(X_RDOOR_R), _plane_x(-0.70)]
+          _plane_x(X_B_PILLAR[0] + 0.025), _plane_x(X_QTR[0]), _plane_x(X_QTR[1]), _plane_x(X_QTR[2]), _plane_x(X_RDOOR_R),
+          _plane_x(X_GLASS_F)]
     for k in ("belt", "a_line", "a_glass", "roof_f", "roof_r", "c_line"):
         ps.append(GH[k])
     for sgn in (1, -1):
@@ -477,7 +512,7 @@ def build(M):
     C.tag(hood, "EXT-HOOD", "Hood outer + inner", "Closures", "10.2a_Hood", "C", "oem_documented", "approximate",
           ("OM294", "HN2012"), "OM p.294: support rod, grip, clip (4-cyl). HN2012: no hood struts on LX.",
           "Painted steel", "Hood assembly", limit=lim + " Hood inner frame shown as offset shell.", explode=(0.3, 0, 0.9))
-    piv = C.empty("PIVOT Hood hinge axis", (-0.585, 0, 0.975), "ARROWS", 0.15)
+    piv = C.empty("PIVOT Hood hinge axis", (HOOD_X_REAR - 0.025, 0, Z_TOP(HOOD_X_REAR) - 0.01), "ARROWS", 0.15)
     C.tag(piv, "PIV-HOOD", "Hood hinge pivot", "Closures", "10.2a_Hood", "C", "approximate", "approximate", ("OM294",),
           "Hinge line at cowl (APPROX position)", "", "Hood assembly", limit="Hinge axis position estimated")
     C.parent_keep(hood, piv)
@@ -487,7 +522,7 @@ def build(M):
     C.tag(tl, "EXT-TRUNKLID", "Trunk lid outer + inner", "Closures", "10.2c_Trunk_FuelDoor", "C", "oem_documented", "approximate",
           ("HN2012", "CH_TRUNKDAMPER"), "HPN trunk_lid diagram; CHARM 4-door trunk-lid dynamic damper", "Painted steel",
           "Trunk lid assembly", limit=lim, explode=(-0.6, 0, 0.6))
-    piv = C.empty("PIVOT Trunk hinge axis", (-3.24, 0, 1.09), "ARROWS", 0.15)
+    piv = C.empty("PIVOT Trunk hinge axis", (GH_X1 + 0.07, 0, Z_TOP(GH_X1 - 0.01) + 0.03), "ARROWS", 0.15)
     C.tag(piv, "PIV-TRUNK", "Trunk lid hinge pivot", "Closures", "10.2c_Trunk_FuelDoor", "C", "approximate", "approximate", ("NONE",),
           "Virtual pivot of the gooseneck hinges (APPROX)", "", "Trunk lid assembly", limit="Single virtual axis placed so the lid clears the backlight; real gooseneck path not modelled")
     C.parent_keep(tl, piv)
@@ -498,7 +533,7 @@ def build(M):
         C.tag(fd, "EXT-FUELDOOR", "Fuel fill door", "Closures", "10.2c_Trunk_FuelDoor", "L", "oem_documented", "approximate",
               ("OM290", "CH_FUELDOOR"), "OM p.290: driver's side; lever left of driver's seat. Outline/position APPROX.",
               "Painted steel", "Fuel filler", limit="Door outline and exact x/z position unverified", explode=(0, 0.3, 0))
-        piv = C.empty("PIVOT Fuel door hinge", (-3.012, W(-3.02) + 0.006, 0.93), "ARROWS", 0.06)
+        piv = C.empty("PIVOT Fuel door hinge", (-2.762, W(-2.77) + 0.006, 0.92), "ARROWS", 0.06)
         C.tag(piv, "PIV-FUELDOOR", "Fuel door hinge pivot", "Closures", "10.2c_Trunk_FuelDoor", "L", "approximate", "approximate", ("NONE",),
               "", "", "Fuel filler", limit="Hinge side/axis APPROX")
         C.parent_keep(fd, piv)
@@ -547,14 +582,14 @@ def build(M):
             hinge[f"door_{pos}_{side}"] = (piv, "Z", -sgn * ang, "illustrative (check-strap travel not documented)")
             objs[key] = skin
             # door handle (body colour per HN2012 - APPROX shape)
-            hx = (X_B_PILLAR[0] + 0.17) if pos == "front" else (X_RDOOR_R + 0.17)
-            h = C.box(f"{label} door outer handle", (0.17, 0.022, 0.035), (hx, sgn * (W(hx) * 0.972 + 0.009), 0.905), material=paint, bevel=0.008)
+            hx = -1.46 if pos == "front" else -2.47   # traced handle positions
+            h = C.box(f"{label} door outer handle", (0.17, 0.022, 0.035), (hx, sgn * (W(hx) * 0.985 + 0.004), 0.885), material=paint, bevel=0.008)
             C.tag(h, f"{pid}-HANDLE", f"{label} door outer handle", "Closures", "10.2b_Doors", side, "oem_documented", "approximate",
                   ("HN2012",), "HN2012 lists body-coloured door handles (table ambiguous); HPN door_locks_outer_handle", "Painted PC/ABS",
                   f"{label} door {side}", limit="Shape is a placeholder pull-handle", explode=(0, sgn * 0.85, 0))
             C.parent_keep(h, piv)
             # latch + striker (hardware placeholders)
-            lx = X_B_PILLAR[0] + 0.01 if pos == "front" else X_RDOOR_R + 0.01
+            lx = X_B_PILLAR[0] + 0.01 if pos == "front" else X_RDOOR_KICK - 0.02
             la = C.box(f"{label} door latch", (0.03, 0.06, 0.09), (lx, sgn * (W(lx) * 0.94 - 0.02), 0.86), material=M["steel_bare"])
             C.tag(la, f"{pid}-LATCH", f"{label} door latch", "Closures", "10.2b_Doors", side, "oem_documented", "placeholder",
                   ("HN2012",), "Identity: HPN door_locks_outer_handle", "Steel/plastic", f"{label} door {side}", limit="Envelope only")
@@ -582,28 +617,33 @@ def build(M):
 
 
 def lamp_from_region(b2, name, lens_m, M, pid, side, detail, bulbs, src):
+    """Lens = the body-skin region itself; housing = the same surface thickened 45 mm inward;
+    reflector cups sit 30 mm behind the lens at fractions along its length (from the front)."""
+    hb = b2.copy()
     lens = to_obj(name + " lens", b2, lens_m, solid=0.0015)
-    C.solidify  # (lens already solid)
-    bb = [lens.matrix_world @ Vector(c) for c in lens.bound_box]
-    lo = Vector((min(v.x for v in bb), min(v.y for v in bb), min(v.z for v in bb)))
-    hi = Vector((max(v.x for v in bb), max(v.y for v in bb), max(v.z for v in bb)))
-    ctr = (lo + hi) / 2
-    size = hi - lo
     sgn = 1 if side == "L" else -1
-    inset = Vector((-0.06 if ctr.x > 0 else 0.06, -sgn * 0.05, 0))
-    housing = C.box(name + " housing", (max(size.x, 0.05) * 0.8, max(size.y, 0.05) * 0.75, max(size.z, 0.04) * 0.55), ctr + inset - Vector((0, 0, 0.02)),
-                    material=M["housing"], bevel=0.01)
+    housing = to_obj(name + " housing", hb, M["housing"], solid=0.003)
+    inward = Vector((-0.035 if max(v.co.x for v in housing.data.vertices) > 0 else 0.035, -sgn * 0.045, 0.0))
+    housing.location = inward          # back shell set 45 mm inboard of the lens (always toward the car)
+    vs = [lens.matrix_world @ v.co for v in lens.data.vertices]
+    xs = [v.x for v in vs]
+    x_front, x_back = (max(xs), min(xs)) if max(xs) > 0 else (min(xs), max(xs))
     refl = []
-    for i, (bname, frac) in enumerate(bulbs):
-        r = C.cyl(f"{name} reflector {bname}", min(size.z, 0.09) * 0.42, 0.05, ctr + inset * 0.4 + Vector((0, 0, 0)) +
-                  Vector(((frac - 0.5) * size.x * 0.8, (frac - 0.5) * size.y * 0.8 * (1 if ctr.x > 0 else -1), 0)),
-                  axis="X", material=M["reflector"], r2=0.012)
+    for bname, frac in bulbs:
+        x = x_front + (x_back - x_front) * frac
+        near = [v for v in vs if abs(v.x - x) < 0.03] or vs
+        c = sum(near, Vector()) / len(near)
+        c = c + inward * 0.6
+        r = C.cyl(f"{name} reflector {bname}", 0.026, 0.02, tuple(c), axis="Y", material=M["reflector"], r2=0.010)
+        if sgn < 0:
+            r.scale = (1, -1, 1)
         refl.append(r)
     asm = f"{name} assembly"
     C.tag(lens, pid + "-LENS", name + " lens", "Lighting", "10.4_Lighting", side, "oem_documented", "approximate", src, detail,
-          "Polycarbonate/PMMA", asm, limit="Lens follows body skin; internal optics not modelled", explode=(0, sgn * 0.4, 0.2))
+          "Polycarbonate/PMMA", asm, limit="Lens outline traced from the factory drawing (CH_BODYSPEC); internal optics not modelled",
+          explode=(0, sgn * 0.4, 0.2))
     C.tag(housing, pid + "-HSG", name + " housing", "Lighting", "10.4_Lighting", side, "oem_documented", "placeholder", src, detail,
-          "PP housing", asm, limit="Housing envelope only", explode=(0, sgn * 0.4, 0.2))
+          "PP housing", asm, limit="Housing = lens-shaped back shell 45 mm inboard (real housing depth not sourced)", explode=(0, sgn * 0.4, 0.2))
     for i, r in enumerate(refl):
         C.tag(r, f"{pid}-REFL{i + 1}", f"{name} reflector ({bulbs[i][0]})", "Lighting", "10.4_Lighting", side, "oem_documented",
               "placeholder", src, detail, "Metallised reflector", asm, limit="Reflector cup placeholder; bulb list per OM p.413",
@@ -616,26 +656,26 @@ def build_lamps(parts, M):
         if k in parts:
             lamp_from_region(parts.pop(k), "Headlamp", M["lens_clear"], M, f"EXT-HEADLAMP-{side}", side,
                              "HN2012: multi-reflector halogen w/ auto-off. OM p.413: HB3 60W high, HB4 51W low, 21/5W front turn/park, 3CP side marker",
-                             [("HB4 low", 0.35), ("HB3 high", 0.6), ("turn/park 21/5W amber", 0.85)], ("HN2012", "OM412"))
+                             [("HB4 low", 0.12), ("HB3 high", 0.30), ("turn/park 21/5W amber", 0.55)], ("HN2012", "OM412", "CH_BODYSPEC"))
         k = f"taillamp_{side}"
         if k in parts:
             lamp_from_region(parts.pop(k), "Tail lamp (quarter)", M["lens_red"], M, f"EXT-TAILLAMP-{side}", side,
                              "OM p.413: stop/tail 21/5W, rear turn 21W AMBER, back-up 21W; lens segmentation unverified",
-                             [("stop/tail", 0.3), ("turn amber", 0.7)], ("OM412",))
+                             [("stop/tail", 0.75), ("turn amber", 0.45)], ("OM412", "CH_BODYSPEC"))
 
 
 def build_trim(M):
     paint = M["paint"]
     # Grille (2011-12 sedan front: chrome; slat pattern unverified)
-    g = C.box("Front grille", (0.04, 1.02, 0.15), (XF - 0.06, 0, 0.705), material=M["chrome"], bevel=0.01)
+    g = C.box("Front grille", (0.03, 0.80, 0.13), (XF - 0.075, 0, 0.67), material=M["chrome"], bevel=0.01)
     C.tag(g, "EXT-GRILLE", "Front grille", "Exterior", "10.5_Trim_Badges_Mirrors", "C", "approximate", "placeholder",
           ("NONE",), "Exists on all trims; 2011-12 face-lift pattern must be confirmed from your front photo", "Chrome-plated ABS",
           "Front end", limit="Slab placeholder: slat count/finish unverified (no front photo yet)", explode=(0.6, 0, 0))
     for i in range(3):
-        s = C.box(f"Grille slat {i + 1}", (0.015, 0.98, 0.018), (XF - 0.035, 0, 0.66 + i * 0.045), material=M["gloss_black"])
+        s = C.box(f"Grille slat {i + 1}", (0.012, 0.76, 0.016), (XF - 0.06, 0, 0.625 + i * 0.04), material=M["gloss_black"])
         C.tag(s, f"EXT-GRILLE-SLAT{i + 1}", f"Grille slat {i + 1}", "Exterior", "10.5_Trim_Badges_Mirrors", "C", "unknown", "placeholder",
               ("NONE",), "Count/shape unknown", "Plastic", "Front end", limit="Illustrative slat", explode=(0.65, 0, 0))
-    em = C.cyl("Front H emblem", 0.045, 0.012, (XF - 0.018, 0, 0.71), axis="X", material=M["chrome"])
+    em = C.cyl("Front H emblem", 0.04, 0.012, (XF - 0.055, 0, 0.67), axis="X", material=M["chrome"])
     em.scale = (1, 1.3, 1)
     C.tag(em, "EXT-BADGE-H-F", "Front 'H' emblem", "Exterior", "10.5_Trim_Badges_Mirrors", "C", "approximate", "placeholder",
           ("NONE",), "Honda emblem present on all trims", "Chrome ABS", "Front end", limit="Ellipse placeholder", explode=(0.7, 0, 0))
@@ -656,10 +696,10 @@ def build_trim(M):
                 C.parent_keep(pl, tp)
     # Mirrors (power, body colour, NOT heated on LX: HN2012)
     for side, sgn in (("L", 1), ("R", -1)):
-        x0 = -0.64
-        base = C.box("Mirror sail mount", (0.12, 0.05, 0.06), (x0, sgn * (W(x0) * 0.955 + 0.02), 1.015), material=M["black_plastic"])
-        hs = C.sphere("Mirror housing", 0.07, (x0 + 0.01, sgn * 0.99, 1.05), material=paint, scale=(0.75, 1.25, 0.72))
-        gl = C.box("Mirror glass", (0.006, 0.15, 0.085), (x0 - 0.045, sgn * 1.0, 1.05), material=M["chrome"])
+        x0 = -0.77   # traced mirror base
+        base = C.box("Mirror sail mount", (0.12, 0.05, 0.06), (x0, sgn * (BELT_HW(x0) + 0.03), 1.0), material=M["black_plastic"])
+        hs = C.sphere("Mirror housing", 0.07, (x0 + 0.01, sgn * (PD.MIRROR_HALF_WIDTH - 0.085), 1.04), material=paint, scale=(0.75, 1.21, 0.72))
+        gl = C.box("Mirror glass", (0.006, 0.15, 0.085), (x0 - 0.045, sgn * (PD.MIRROR_HALF_WIDTH - 0.085), 1.04), material=M["chrome"])
         for o, sub, mm, gs in ((base, "MOUNT", "PP", "placeholder"), (hs, "HSG", "Painted PP", "approximate"), (gl, "GLASS", "Mirror glass", "placeholder")):
             C.tag(o, f"EXT-MIRROR-{side}-{sub}", f"Door mirror {sub.lower()}", "Exterior", "10.2b_Doors", side,
                   "oem_documented", gs, ("HN2012",), "HN2012: body-coloured power mirrors; heated NOT on LX. Door-mounted.", mm, f"Door mirror {side}",
@@ -668,22 +708,22 @@ def build_trim(M):
                 C.parent_keep(o, DOOR_PIVOTS[("front", side)])
     # Wipers (2) + cowl
     for i, (y, ln) in enumerate(((0.38, 0.65), (-0.18, 0.55))):
-        a = C.box(f"Wiper arm {i + 1}", (0.02, ln, 0.012), (-0.66, y - ln / 2 + 0.05, 1.0), rot=(0, -0.42, 0.08), material=M["black_plastic"])
+        a = C.box(f"Wiper arm {i + 1}", (0.02, ln, 0.012), (GH_X0 - 0.06, y - ln / 2 + 0.05, Z_ROOF(GH_X0 - 0.06) + 0.012), rot=(0, -0.45, 0.08), material=M["black_plastic"])
         C.tag(a, f"EXT-WIPER-{i + 1}", f"Windshield wiper arm+blade {'driver' if i == 0 else 'passenger'}", "Exterior",
               "10.5_Trim_Badges_Mirrors", "L" if i == 0 else "R", "oem_documented", "placeholder", ("NONE",),
               "Identity: HPN front_windshield_wiper", "Steel/rubber", "Wiper system", limit="Park position/length APPROX",
               explode=(0.2, 0, 0.5))
-    cw = C.box("Cowl cover (grille)", (0.07, 1.45, 0.012), (-0.632, 0, 0.99), rot=(0, 0.25, 0), material=M["black_plastic"])
+    cw = C.box("Cowl cover (grille)", (0.05, 1.40, 0.012), (HOOD_X_REAR - 0.055, 0, Z_TOP(HOOD_X_REAR) - 0.005), rot=(0, 0.25, 0), material=M["black_plastic"])
     C.tag(cw, "EXT-COWL-COVER", "Cowl cover", "Exterior", "10.5_Trim_Badges_Mirrors", "C", "oem_documented", "placeholder",
           ("NONE",), "", "PP", "Cowl", limit="Slab placeholder", explode=(0, 0, 0.5))
     # Weatherstrip placeholders around door openings (loops)
     for side, sgn in (("L", 1), ("R", -1)):
-        for pos, x0, x1 in (("F", -0.55, X_B_PILLAR[0]), ("R", X_B_PILLAR[1], X_RDOOR_R)):
+        for pos, x0, x1 in (("F", X_FDOOR_F - 0.02, X_B_PILLAR[0]), ("R", X_B_PILLAR[1], X_RDOOR_R)):
             pts = [(x0, sgn * 0.89, 0.32), (x1, sgn * 0.89, 0.32), (x1, sgn * 0.84, 1.30 if pos == "F" else 1.34),
                    ((x0 + x1) / 2, sgn * 0.80, 1.40), (x0 - 0.02, sgn * 0.86, 1.0), (x0, sgn * 0.89, 0.32)]
             ws = C.tube(f"Door opening weatherstrip {pos}", pts, 0.008, M["seal"], poly=True)
             C.tag(ws, f"EXT-SEAL-BODY-{pos}{side}", f"Body-side door opening weatherstrip ({'front' if pos == 'F' else 'rear'})",
-                  "Exterior", "10.6_Seals_Hardware", side, "oem_documented", "schematic", ("NONE",), "Identity: HPN door weatherstrip",
+                  "Exterior", "80_SCHEMATIC_OVERLAYS", side, "oem_documented", "schematic", ("NONE",), "Identity: HPN door weatherstrip",
                   "EPDM", "Door aperture", limit="Path is schematic around the aperture", explode=(0, sgn * 0.3, 0))
     # Wheel-arch liners (front) and inner wheelhouse (rear) as half shells
     for xc, nm, pid in ((0.0, "Front fender liner", "EXT-LINER-F"), (D.X_RA, "Rear wheelhouse liner", "EXT-LINER-R")):

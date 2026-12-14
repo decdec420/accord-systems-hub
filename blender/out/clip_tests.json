@@ -5,15 +5,14 @@
   "angle_deg": 0,
   "note": "illustrative 48 deg (prop-rod angle not documented)",
   "touching_pairs": 4,
-  "penetrating_pairs": 2,
+  "penetrating_pairs": 4,
   "penetrations": [
-   "EXT-HOOD x EXT-HEADLAMP-L-LENS (2 crossing tri pairs)",
-   "EXT-HOOD x EXT-HEADLAMP-R-LENS (5 crossing tri pairs)"
+   "EXT-HOOD x EXT-FENDER-FL (1 crossing tri pairs)",
+   "EXT-HOOD x EXT-FENDER-FR (1 crossing tri pairs)",
+   "EXT-HOOD x EXT-HEADLAMP-L-LENS (3 crossing tri pairs)",
+   "EXT-HOOD x EXT-HEADLAMP-R-LENS (3 crossing tri pairs)"
   ],
-  "seam_contacts": [
-   "EXT-HOOD x EXT-FENDER-FL",
-   "EXT-HOOD x EXT-FENDER-FR"
-  ]
+  "seam_contacts": []
  },
  {
   "closure": "hood",
@@ -33,7 +32,7 @@
   "touching_pairs": 1,
   "penetrating_pairs": 1,
   "penetrations": [
-   "EXT-TRUNKLID x EXT-BADGE-H-R (8 crossing tri pairs)"
+   "EXT-TRUNKLID x EXT-TAILLAMP-L-LENS (2 crossing tri pairs)"
   ],
   "seam_contacts": []
  },
@@ -52,10 +51,12 @@
   "pose": "closed",
   "angle_deg": 0,
   "note": "illustrative",
-  "touching_pairs": 0,
+  "touching_pairs": 1,
   "penetrating_pairs": 0,
   "penetrations": [],
-  "seam_contacts": []
+  "seam_contacts": [
+   "EXT-FUELDOOR x EXT-QUARTER-RL"
+  ]
  },
  {
   "closure": "fuel",
@@ -72,17 +73,20 @@
   "pose": "closed",
   "angle_deg": 0,
   "note": "illustrative (check-strap travel not documented)",
-  "touching_pairs": 5,
-  "penetrating_pairs": 3,
+  "touching_pairs": 9,
+  "penetrating_pairs": 9,
   "penetrations": [
-   "EXT-DOOR-FL x EXT-ROCKER-L (6 crossing tri pairs)",
-   "EXT-DOOR-FL x EXT-COWL-TOP (6 crossing tri pairs)",
-   "EXT-DOOR-FL x EXT-APILLAR-L (29 crossing tri pairs)"
+   "EXT-DOOR-FL-SASH x EXT-FENDER-FL (23 crossing tri pairs)",
+   "EXT-DOOR-FL x EXT-FENDER-FL (3 crossing tri pairs)",
+   "EXT-DOOR-FL-LATCH x EXT-ROCKER-L (8 crossing tri pairs)",
+   "EXT-DOOR-FL x EXT-ROCKER-L (4 crossing tri pairs)",
+   "EXT-DOOR-FL-SASH x EXT-APILLAR-L (1 crossing tri pairs)",
+   "EXT-DOOR-FL-GLASS x STR-BPILLAR-IN-L (12 crossing tri pairs)",
+   "EXT-DOOR-FL-SASH x STR-BPILLAR-IN-L (22 crossing tri pairs)",
+   "EXT-DOOR-FL-SASH x CAB-DOORCARD-FL (44 crossing tri pairs)",
+   "EXT-DOOR-FL x CAB-DOORCARD-FL (28 crossing tri pairs)"
   ],
-  "seam_contacts": [
-   "EXT-DOOR-FL x EXT-FENDER-FL",
-   "EXT-DOOR-FL-SASH x EXT-APILLAR-L"
-  ]
+  "seam_contacts": []
  },
  {
   "closure": "door_front_L",
@@ -99,10 +103,14 @@
   "pose": "closed",
   "angle_deg": 0,
   "note": "illustrative (check-strap travel not documented)",
-  "touching_pairs": 0,
-  "penetrating_pairs": 0,
-  "penetrations": [],
-  "seam_contacts": []
+  "touching_pairs": 2,
+  "penetrating_pairs": 1,
+  "penetrations": [
+   "EXT-DOOR-RL-LATCH x CAB-DOORCARD-RL (4 crossing tri pairs)"
+  ],
+  "seam_contacts": [
+   "EXT-DOOR-RL x EXT-ROCKER-L"
+  ]
  },
  {
   "closure": "door_rear_L",
@@ -119,15 +127,19 @@
   "pose": "closed",
   "angle_deg": 0,
   "note": "illustrative (check-strap travel not documented)",
-  "touching_pairs": 5,
-  "penetrating_pairs": 3,
+  "touching_pairs": 9,
+  "penetrating_pairs": 8,
   "penetrations": [
-   "EXT-DOOR-FR x EXT-ROCKER-R (6 crossing tri pairs)",
-   "EXT-DOOR-FR x EXT-COWL-TOP (6 crossing tri pairs)",
-   "EXT-DOOR-FR x EXT-APILLAR-R (29 crossing tri pairs)"
+   "EXT-DOOR-FR-SASH x EXT-FENDER-FR (23 crossing tri pairs)",
+   "EXT-DOOR-FR x EXT-FENDER-FR (3 crossing tri pairs)",
+   "EXT-DOOR-FR-LATCH x EXT-ROCKER-R (8 crossing tri pairs)",
+   "EXT-DOOR-FR x EXT-ROCKER-R (4 crossing tri pairs)",
+   "EXT-DOOR-FR-GLASS x STR-BPILLAR-IN-R (12 crossing tri pairs)",
+   "EXT-DOOR-FR-SASH x STR-BPILLAR-IN-R (22 crossing tri pairs)",
+   "EXT-DOOR-FR-SASH x CAB-DOORCARD-FR (44 crossing tri pairs)",
+   "EXT-DOOR-FR x CAB-DOORCARD-FR (28 crossing tri pairs)"
   ],
   "seam_contacts": [
-   "EXT-DOOR-FR x EXT-FENDER-FR",
    "EXT-DOOR-FR-SASH x EXT-APILLAR-R"
   ]
  },
@@ -146,9 +158,11 @@
   "pose": "closed",
   "angle_deg": 0,
   "note": "illustrative (check-strap travel not documented)",
-  "touching_pairs": 1,
-  "penetrating_pairs": 0,
-  "penetrations": [],
+  "touching_pairs": 2,
+  "penetrating_pairs": 1,
+  "penetrations": [
+   "EXT-DOOR-RR-LATCH x CAB-DOORCARD-RR (4 crossing tri pairs)"
+  ],
   "seam_contacts": [
    "EXT-DOOR-RR x EXT-ROCKER-R"
   ]

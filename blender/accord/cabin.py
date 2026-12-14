@@ -15,10 +15,10 @@ def _t(o, pid, nm, cname, side, ev, gm, src, det, mat, asm, lim, layer="factory"
 def build(M):
     P, IP = M["interior_plastic"], "30.1_Dash_Controls"
     # Instrument panel layers
-    ip = C.box("Instrument panel upper", (0.40, 1.52, 0.14), (-1.02, 0.0, 0.92), material=P, bevel=0.04)
+    ip = C.box("Instrument panel upper", (0.62, 1.52, 0.14), (-0.86, 0.0, 0.93), material=P, bevel=0.04)
     _t(ip, "CAB-IP-UPPER", "Instrument panel (upper pad)", IP, "C", "oem_documented", "approximate", ("OM69",),
        "OM p.69 layout", "TPO skin/PP", "Instrument panel", "Envelope; contours APPROX")
-    ipl = C.box("Instrument panel lower", (0.22, 1.50, 0.22), (-1.12, 0.0, 0.74), material=P, bevel=0.03)
+    ipl = C.box("Instrument panel lower", (0.40, 1.50, 0.22), (-1.00, 0.0, 0.74), material=P, bevel=0.03)
     _t(ipl, "CAB-IP-LOWER", "Instrument panel lower / knee panels", IP, "C", "oem_documented", "approximate", ("OM69",), "",
        "PP", "Instrument panel", "Envelope")
     hood = C.box("Meter hood", (0.18, 0.42, 0.07), (-1.15, 0.38, 1.0), material=P, bevel=0.03)
@@ -86,7 +86,7 @@ def build(M):
         p = C.box(nm, (0.02, w, 0.10 if "Brake" in nm else 0.16), (-1.08, y, 0.42), rot=(0, -0.4, 0), material=M["rubber"])
         _t(p, pid, nm, IP, "L", "oem_documented", "placeholder", ("NONE",), "A/T car: two pedals (HPN 'pedal' group in LX KL 5AT catalog)", "Steel/rubber",
            "Pedal box", "Positions APPROX", explode=(0.3, 0, -0.2))
-    rv = C.box("Rear-view mirror (day/night)", (0.02, 0.24, 0.06), (-1.42, 0.0, 1.36), material=M["black_plastic"], bevel=0.01)
+    rv = C.box("Rear-view mirror (day/night)", (0.02, 0.24, 0.06), (-1.10, 0.0, 1.33), material=M["black_plastic"], bevel=0.01)
     _t(rv, "CAB-RVMIRROR", "Interior rear-view mirror", "30.3_Trim_Trunk", "C", "oem_documented", "placeholder", ("NONE",),
        "Auto-dimming is an accessory (HPN accessories), not standard", "PP/glass", "Interior trim", "Placeholder")
     # Seats (cloth; driver manual height) and restraint references
@@ -129,11 +129,11 @@ def build(M):
             _t(sw_, f"CAB-WINSW-{pos}{side}", "Power window switch" + (" (master)" if (pos == "F" and side == "L") else ""), "30.3_Trim_Trunk", side,
                "oem_documented", "placeholder", ("HN2012",), det, "PP", f"Door {pos}{side}", "Placeholder", explode=(0, sgn * 0.95, 0))
     # Headliner, visors, dome
-    hl = C.box("Headliner", (1.55, 1.30, 0.01), (-2.05, 0.0, 1.43), material=M["headliner"])
+    hl = C.box("Headliner", (1.40, 1.05, 0.01), (-1.88, 0.0, 1.38), material=M["headliner"])
     _t(hl, "CAB-HEADLINER", "Headliner", "30.3_Trim_Trunk", "C", "oem_documented", "approximate", ("NONE",), "No moonroof on LX (HN2012)",
        "Fabric/fibre board", "Interior trim", "Flat approximation", explode=(0, 0, 0.9))
     for side, sgn in (("L", 1), ("R", -1)):
-        v = C.box("Sun visor", (0.16, 0.36, 0.02), (-1.48, sgn * 0.38, 1.40), material=M["headliner"])
+        v = C.box("Sun visor", (0.16, 0.36, 0.02), (-1.20, sgn * 0.38, 1.38), material=M["headliner"])
         _t(v, f"CAB-VISOR-{side}", "Sun visor w/ illuminated vanity mirror", "30.3_Trim_Trunk", side, "oem_documented", "placeholder",
            ("HN2012",), "HN2012: illuminated vanity mirrors", "PP/fabric", "Interior trim", "Placeholder", explode=(0, 0, 0.9))
     # Trunk lining, floor board, tools, jack (OM385)

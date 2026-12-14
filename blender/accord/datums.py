@@ -125,6 +125,20 @@ SOURCES = {
         variant="4-door", establishes="trunk lid carries a dynamic (vibration) damper; not a gas strut"),
     "OWNER_NOTES": dict(title="Owner's notes (in request): starter, intake hose, downstream O2 sensor replaced; replacement front CV axles purchased",
         url="", variant="your car", establishes="service history only; no photos/brands/dates supplied yet"),
+    "CH_BODYSPEC": dict(title="CHARM: Specifications > Mechanical Specifications > Body Specifications (4-Door) - Honda dimensioned side/top/front/rear drawing",
+        url=CHARM.replace("Repair%20and%20Diagnosis/", "Repair%20and%20Diagnosis/") + "Specifications/Mechanical%20Specifications/Body%20Specifications%20%284-Door%29/",
+        variant="U.S. 2012 Accord 4-door (4,950 mm)", establishes="side/top/front/rear outlines to scale (4.42 mm/px; length and wheelbase agree to 0.005 %): "
+        "overhangs, roof/hood/deck profile, plan width, greenhouse stations, door cuts, lamp/fuel-door/mirror/handle positions. ~+/-5 mm."),
+    "CH_DESIGNSPEC": dict(title="CHARM: Specifications > Mechanical Specifications > Design Specifications",
+        url=CHARM + "Specifications/Mechanical%20Specifications/Design%20Specifications/", variant="4-door",
+        establishes="L/W/H/WB; track 1,580 mm (16-in) / 1,590 mm (17-in) - CONFLICTS with OM412/HN2012 (LX 1,590); GVWR LX 1,950 kg"),
+    "CH_SPEC_BRAKE": dict(title="CHARM: Brake Disc Specification(s)", url=CHARM + "Specifications/Mechanical%20Specifications/Brakes%20and%20Traction%20Control/System%20Specifications/Brake%20Disc%20Specification%28s%29/",
+        variant="all", establishes="front disc thickness NISSIN 28.0 / AKEBONO 23.0 mm; rear 9.0 mm"),
+    "CH_SPEC_ENGINE": dict(title="CHARM: Engine System Specifications (crankshaft, connecting rod, block, piston, valve)",
+        url=CHARM + "Specifications/Mechanical%20Specifications/Engine/System%20Specifications/", variant="L4",
+        establishes="main journals 55.0 mm x5, rod journals 48.0 mm, big end 51.0 mm, bore 87.01, piston 86.98, valve stems 5.48/5.455 mm"),
+    "CH_SPEC_AT": dict(title="CHARM: A/T Clutch Specification(s)", url=CHARM + "Specifications/Mechanical%20Specifications/Automatic%20Transmission%2FTransaxle/Clutch%20Specification%28s%29/",
+        variant="5AT", establishes="friction disc 1.94 mm; steel plate 1.6 mm (1st,3rd) / 2.0 mm (2nd,4th,5th); end plates 2.1-3.4 mm. Plate COUNTS not given."),
     "DERIVED": dict(title="Derived from sourced values (arithmetic shown in limitation field)", url="",
         variant="-", establishes="derived quantity"),
     "NONE": dict(title="No source yet - placeholder volume", url="", variant="-", establishes="nothing"),
@@ -138,12 +152,11 @@ WHEELBASE = 2.800          # 110.2 in
 LENGTH = 4.950             # 194.9 in
 BODY_WIDTH = 1.847         # 72.7 in, body (mirrors excluded per usual Honda definition)
 HEIGHT = 1.475             # 58.1 in (factory, curb condition)
-TRACK_F = 1.590            # 62.6 in, LX/LX-P/SE (EX/EX-L = 62.2 in)
+TRACK_F = 1.590            # 62.6 in, LX/LX-P/SE per OM412 + HN2012 (CONFLICT: CHARM design spec lists 1,580 mm for 16-in wheels)
 TRACK_R = 1.590
 
-# APPROX: overhang split is not published in any source consulted.  Measure
-# front-wheel-centre to bumper face (priority #1 in the evidence-gap list).
-FRONT_OVERHANG = 0.985
+# Overhang split TRACED from Honda's 4-door body dimension drawing (CH_BODYSPEC, ~+/-5 mm).
+FRONT_OVERHANG = 1.0174
 REAR_OVERHANG = LENGTH - WHEELBASE - FRONT_OVERHANG   # 1.165
 
 X_FRONT = FRONT_OVERHANG
@@ -153,7 +166,7 @@ X_RA = -WHEELBASE
 # Tire P215/60R16 94H (OM412 note 1 = LX).  Spare T135/80D16 101M.
 TIRE_W = 0.215
 TIRE_D = 16 * IN + 2 * 0.60 * 0.215          # 0.6644 m design diameter (DERIVED)
-TIRE_R_STATIC = 0.316                        # APPROX loaded radius at curb weight
+TIRE_R_STATIC = 0.311                        # wheel-centre height traced from the factory drawing (~+/-5 mm)
 WHEEL_Z = TIRE_R_STATIC
 RIM_D = 16 * IN
 RIM_W = 6.5 * IN
@@ -162,6 +175,14 @@ SPARE_W = 0.135
 
 ROTOR_F_D = 11.1 * IN        # 282 mm ventilated (HN2012)
 ROTOR_R_D = 11.1 * IN        # 282 mm solid (HN2012)
+ROTOR_F_T = 0.028            # CH_SPEC_BRAKE: NISSIN front 27.9-28.1 mm (AKEBONO front is 22.9-23.1 mm - which one is on your car is unverified)
+ROTOR_F_T_AKEBONO = 0.023
+ROTOR_R_T = 0.009            # CH_SPEC_BRAKE: rear 8.9-9.1 mm
+CRANK_MAIN_D = 0.055         # CH_SPEC_ENGINE: 5 main journals 54.98-55.01 mm
+CRANK_PIN_D = 0.048          # CH_SPEC_ENGINE: rod journals 47.98-48.00 mm
+ROD_BIG_END = 0.051          # CH_SPEC_ENGINE: big-end bore 51.0 mm
+PISTON_D = 0.08698           # CH_SPEC_ENGINE: skirt 86.97-86.99 mm
+AT_DISC_T, AT_PLATE_T = 0.00194, (0.0016, 0.0020)  # CH_SPEC_AT: friction disc 1.94 mm; plates 1.6 (1st,3rd) / 2.0 (2nd,4th,5th)
 STAB_F_D = 0.0265            # HN2012
 STAB_R_D = 0.0130            # HN2012
 
