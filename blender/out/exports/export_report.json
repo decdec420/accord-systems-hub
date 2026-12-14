@@ -1,0 +1,85 @@
+{
+ "accord_exterior_light.glb": {
+  "collections": [
+   "10_EXTERIOR",
+   "60.1_Wheels_Tires"
+  ],
+  "objects": 155,
+  "bytes": 4727676
+ },
+ "sys_10_exterior.glb": {
+  "collections": [
+   "10_EXTERIOR"
+  ],
+  "objects": 113,
+  "bytes": 3999228
+ },
+ "sys_20_structure.glb": {
+  "collections": [
+   "20_STRUCTURE"
+  ],
+  "objects": 24,
+  "bytes": 42856
+ },
+ "sys_30_cabin.glb": {
+  "collections": [
+   "30_CABIN"
+  ],
+  "objects": 65,
+  "bytes": 205672
+ },
+ "sys_40_engine.glb": {
+  "collections": [
+   "40.0_Engine_Shells",
+   "40.1_Engine_Exterior",
+   "40.2_Engine_Bay_Accessories"
+  ],
+  "objects": 41,
+  "bytes": 156352
+ },
+ "sys_45_engine_cutaway_timing.glb": {
+  "collections": [
+   "40.3_Engine_Internals_Cutaway",
+   "40.4_Timing_Balancer",
+   "40.5_Engine_Cutaway_Shells"
+  ],
+  "objects": 75,
+  "bytes": 320984
+ },
+ "sys_50_transaxle_axles.glb": {
+  "collections": [
+   "50.1_Transaxle_Case",
+   "50.2_Front_Axles"
+  ],
+  "objects": 18,
+  "bytes": 68020
+ },
+ "sys_55_transaxle_explanatory.glb": {
+  "collections": [
+   "50.3_Transaxle_Internals_Explanatory"
+  ],
+  "objects": 31,
+  "bytes": 354676
+ },
+ "sys_60_chassis.glb": {
+  "collections": [
+   "60_CHASSIS"
+  ],
+  "objects": 112,
+  "bytes": 1687684
+ },
+ "sys_70_underbody_systems.glb": {
+  "collections": [
+   "70_UNDERBODY_SYSTEMS"
+  ],
+  "objects": 35,
+  "bytes": 111560
+ },
+ "sys_80_schematic_overlays.glb": {
+  "collections": [
+   "80_SCHEMATIC_OVERLAYS"
+  ],
+  "objects": 29,
+  "bytes": 224364
+ }
+}

@@ -1,0 +1,165 @@
+[
+ {
+  "closure": "hood",
+  "pose": "closed",
+  "angle_deg": 0,
+  "note": "illustrative 48 deg (prop-rod angle not documented)",
+  "touching_pairs": 4,
+  "penetrating_pairs": 4,
+  "penetrations": [
+   "EXT-HOOD x EXT-FENDER-FL (1 crossing tri pairs)",
+   "EXT-HOOD x EXT-FENDER-FR (1 crossing tri pairs)",
+   "EXT-HOOD x EXT-HEADLAMP-L-LENS (3 crossing tri pairs)",
+   "EXT-HOOD x EXT-HEADLAMP-R-LENS (3 crossing tri pairs)"
+  ],
+  "seam_contacts": []
+ },
+ {
+  "closure": "hood",
+  "pose": "open",
+  "angle_deg": -48.0,
+  "note": "illustrative 48 deg (prop-rod angle not documented)",
+  "touching_pairs": 0,
+  "penetrating_pairs": 0,
+  "penetrations": [],
+  "seam_contacts": []
+ },
+ {
+  "closure": "trunk",
+  "pose": "closed",
+  "angle_deg": 0,
+  "note": "illustrative 62 deg",
+  "touching_pairs": 1,
+  "penetrating_pairs": 1,
+  "penetrations": [
+   "EXT-TRUNKLID x EXT-TAILLAMP-L-LENS (2 crossing tri pairs)"
+  ],
+  "seam_contacts": []
+ },
+ {
+  "closure": "trunk",
+  "pose": "open",
+  "angle_deg": 62.0,
+  "note": "illustrative 62 deg",
+  "touching_pairs": 0,
+  "penetrating_pairs": 0,
+  "penetrations": [],
+  "seam_contacts": []
+ },
+ {
+  "closure": "fuel",
+  "pose": "closed",
+  "angle_deg": 0,
+  "note": "illustrative",
+  "touching_pairs": 1,
+  "penetrating_pairs": 0,
+  "penetrations": [],
+  "seam_contacts": [
+   "EXT-FUELDOOR x EXT-QUARTER-RL"
+  ]
+ },
+ {
+  "closure": "fuel",
+  "pose": "open",
+  "angle_deg": -80.0,
+  "note": "illustrative",
+  "touching_pairs": 0,
+  "penetrating_pairs": 0,
+  "penetrations": [],
+  "seam_contacts": []
+ },
+ {
+  "closure": "door_front_L",
+  "pose": "closed",
+  "angle_deg": 0,
+  "note": "illustrative (check-strap travel not documented)",
+  "touching_pairs": 3,
+  "penetrating_pairs": 2,
+  "penetrations": [
+   "EXT-DOOR-FL x EXT-FENDER-FL (3 crossing tri pairs)",
+   "EXT-DOOR-FL x EXT-ROCKER-L (4 crossing tri pairs)"
+  ],
+  "seam_contacts": [
+   "EXT-DOOR-FL-SASH x EXT-APILLAR-L"
+  ]
+ },
+ {
+  "closure": "door_front_L",
+  "pose": "open",
+  "angle_deg": -66.0,
+  "note": "illustrative (check-strap travel not documented)",
+  "touching_pairs": 0,
+  "penetrating_pairs": 0,
+  "penetrations": [],
+  "seam_contacts": []
+ },
+ {
+  "closure": "door_rear_L",
+  "pose": "closed",
+  "angle_deg": 0,
+  "note": "illustrative (check-strap travel not documented)",
+  "touching_pairs": 1,
+  "penetrating_pairs": 0,
+  "penetrations": [],
+  "seam_contacts": [
+   "EXT-DOOR-RL x EXT-ROCKER-L"
+  ]
+ },
+ {
+  "closure": "door_rear_L",
+  "pose": "open",
+  "angle_deg": -70.0,
+  "note": "illustrative (check-strap travel not documented)",
+  "touching_pairs": 0,
+  "penetrating_pairs": 0,
+  "penetrations": [],
+  "seam_contacts": []
+ },
+ {
+  "closure": "door_front_R",
+  "pose": "closed",
+  "angle_deg": 0,
+  "note": "illustrative (check-strap travel not documented)",
+  "touching_pairs": 3,
+  "penetrating_pairs": 2,
+  "penetrations": [
+   "EXT-DOOR-FR x EXT-FENDER-FR (3 crossing tri pairs)",
+   "EXT-DOOR-FR x EXT-ROCKER-R (4 crossing tri pairs)"
+  ],
+  "seam_contacts": [
+   "EXT-DOOR-FR-SASH x EXT-APILLAR-R"
+  ]
+ },
+ {
+  "closure": "door_front_R",
+  "pose": "open",
+  "angle_deg": 66.0,
+  "note": "illustrative (check-strap travel not documented)",
+  "touching_pairs": 0,
+  "penetrating_pairs": 0,
+  "penetrations": [],
+  "seam_contacts": []
+ },
+ {
+  "closure": "door_rear_R",
+  "pose": "closed",
+  "angle_deg": 0,
+  "note": "illustrative (check-strap travel not documented)",
+  "touching_pairs": 1,
+  "penetrating_pairs": 0,
+  "penetrations": [],
+  "seam_contacts": [
+   "EXT-DOOR-RR x EXT-ROCKER-R"
+  ]
+ },
+ {
+  "closure": "door_rear_R",
+  "pose": "open",
+  "angle_deg": 70.0,
+  "note": "illustrative (check-strap travel not documented)",
+  "touching_pairs": 0,
+  "penetrating_pairs": 0,
+  "penetrations": [],
+  "seam_contacts": []
+ }
+]
