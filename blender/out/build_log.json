@@ -1,8 +1,8 @@
 {
- "build_seconds": 6.7,
- "parts": 528,
- "objects": 626,
- "explode_drivers": 665,
+ "build_seconds": 7.9,
+ "parts": 544,
+ "objects": 642,
+ "explode_drivers": 693,
  "view_layers": [
   "Assembled",
   "Exterior hidden",
@@ -51,37 +51,37 @@
    "note": "illustrative (check-strap travel not documented)"
   }
  },
- "manifest_rows": 528,
- "blend_bytes": 4167741,
+ "manifest_rows": 544,
+ "blend_bytes": 4192459,
  "exports": {
   "accord_exterior_light.glb": {
    "collections": [
     "10_EXTERIOR",
     "60.1_Wheels_Tires"
    ],
-   "objects": 139,
-   "bytes": 4285304
+   "objects": 155,
+   "bytes": 4419328
   },
   "sys_10_exterior.glb": {
    "collections": [
     "10_EXTERIOR"
    ],
-   "objects": 97,
-   "bytes": 3865220
+   "objects": 113,
+   "bytes": 3999228
   },
   "sys_20_structure.glb": {
    "collections": [
     "20_STRUCTURE"
    ],
    "objects": 24,
-   "bytes": 42852
+   "bytes": 42856
   },
   "sys_30_cabin.glb": {
    "collections": [
     "30_CABIN"
    ],
-   "objects": 61,
-   "bytes": 202844
+   "objects": 65,
+   "bytes": 205672
   },
   "sys_40_engine.glb": {
    "collections": [
@@ -138,5 +138,5 @@
    "bytes": 224364
   }
  },
- "total_seconds": 44.5
+ "total_seconds": 43.6
 }

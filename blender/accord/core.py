@@ -431,6 +431,7 @@ def mirror_y(ob, name):
 
 def join(objs, name):
     """Join meshes into the first object (data-level, no operator)."""
+    bpy.context.view_layer.update()   # matrix_world must reflect locations/rotations just set
     bm = bmesh.new()
     mats = []
     for o in objs:

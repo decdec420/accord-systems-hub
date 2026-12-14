@@ -2,7 +2,7 @@
 
 **Milestone reached: A complete. B: the exterior silhouette is now TRACED from Honda's 4-door body dimension drawing (CHARM, about +/-5 mm: profile, plan, greenhouse, door cuts, lamps). Interior, engine bay and chassis are still blockout fidelity. C started (sourced cutaways for timing/balancer, 5AT gear-train order, axles and exhaust sensors, crank/piston/brake-disc dimensions from CHARM spec tables).** This is a visual learning reference, not certified CAD, machining or repair data. No owner photos or measurements were supplied, so nothing is `measured` or `seen` on your car yet.
 
-Build: Blender 4.5.17 LTS headless, 528 tagged parts, 626 objects, 665 explode drivers, build 6.7 s, total incl. renders/exports 44.5 s.
+Build: Blender 4.5.17 LTS headless, 544 tagged parts, 642 objects, 693 explode drivers, build 7.9 s, total incl. renders/exports 43.6 s.
 
 ## 1. Measured (model) vs target dimensions
 
@@ -40,7 +40,7 @@ Zero deltas on L/W/H/wheelbase/track are **by construction**. Overhangs, wheel-c
 | Electrical | 0 | 2 | 4 | 0 | 6 / 0 / 0 |
 | Engine | 0 | 35 | 27 | 48 | 95 / 15 / 0 |
 | Exhaust | 0 | 5 | 10 | 0 | 14 / 1 / 0 |
-| Exterior | 0 | 22 | 15 | 4 | 33 / 5 / 3 |
+| Exterior | 0 | 43 | 10 | 4 | 54 / 3 / 0 |
 | Fuel | 0 | 0 | 3 | 1 | 4 / 0 / 0 |
 | Future | 0 | 0 | 1 | 0 | 0 / 0 / 1 |
 | Glass | 0 | 8 | 0 | 0 | 8 / 0 / 0 |
@@ -55,7 +55,7 @@ Zero deltas on L/W/H/wheelbase/track are **by construction**. Overhangs, wheel-c
 | Washer | 0 | 0 | 1 | 0 | 1 / 0 / 0 |
 | Wheels | 9 | 25 | 8 | 0 | 42 / 0 / 0 |
 
-Evidence totals: {'oem_documented': 467, 'approximate': 57, 'unknown': 4}. Layers: {'factory': 388, 'explanatory': 125, 'datum': 10, 'observed': 4, 'future': 1}.
+Evidence totals: {'oem_documented': 488, 'approximate': 55, 'unknown': 1}. Layers: {'factory': 404, 'explanatory': 125, 'datum': 10, 'observed': 4, 'future': 1}.
 
 Unknown / not modelled at all: tire tread pattern and sidewall text, wheel-cover spoke design, grille slat design, cluster face artwork, radio button layout, body creases and stampings, weld/crash structure, true harness routing, brake-line routing, A/C and coolant hose routing, the 5AT valve body, hydraulic circuits and real shaft spacing, piston/rod/crank detail beyond bore/stroke, and VTEC rocker internals.
 
@@ -75,31 +75,31 @@ Triangle-overlap (BVH) of every closure and its children against fixed exterior,
 | trunk | open | 62.0 | 0 | 0 | - |
 | fuel | closed | 0 | 1 | 0 | - |
 | fuel | open | -80.0 | 0 | 0 | - |
-| door_front_L | closed | 0 | 9 | 9 | EXT-DOOR-FL-SASH x EXT-FENDER-FL (23 crossing tri pairs); EXT-DOOR-FL x EXT-FENDER-FL (3 crossing tri pairs); EXT-DOOR-FL-LATCH x EXT-ROCKER-L (8 crossing tri pairs) |
+| door_front_L | closed | 0 | 3 | 2 | EXT-DOOR-FL x EXT-FENDER-FL (3 crossing tri pairs); EXT-DOOR-FL x EXT-ROCKER-L (4 crossing tri pairs) |
 | door_front_L | open | -66.0 | 0 | 0 | - |
-| door_rear_L | closed | 0 | 2 | 1 | EXT-DOOR-RL-LATCH x CAB-DOORCARD-RL (4 crossing tri pairs) |
+| door_rear_L | closed | 0 | 1 | 0 | - |
 | door_rear_L | open | -70.0 | 0 | 0 | - |
-| door_front_R | closed | 0 | 9 | 8 | EXT-DOOR-FR-SASH x EXT-FENDER-FR (23 crossing tri pairs); EXT-DOOR-FR x EXT-FENDER-FR (3 crossing tri pairs); EXT-DOOR-FR-LATCH x EXT-ROCKER-R (8 crossing tri pairs) |
+| door_front_R | closed | 0 | 3 | 2 | EXT-DOOR-FR x EXT-FENDER-FR (3 crossing tri pairs); EXT-DOOR-FR x EXT-ROCKER-R (4 crossing tri pairs) |
 | door_front_R | open | 66.0 | 0 | 0 | - |
-| door_rear_R | closed | 0 | 2 | 1 | EXT-DOOR-RR-LATCH x CAB-DOORCARD-RR (4 crossing tri pairs) |
+| door_rear_R | closed | 0 | 1 | 0 | - |
 | door_rear_R | open | 70.0 | 0 | 0 | - |
 
 All open poses are free of penetration. The remaining closed-pose crossings are small blockout seams: hood edge vs headlamp lens tops, the trunk lid vs the rear emblem placeholder, and front doors where the belt line meets the A-pillar and the cowl. Opening angles are **illustrative**. No hinge travel or check-strap data was sourced. Steering is derived: +/-460.8 deg wheel = 2.56 turns lock to lock, road wheel ~35.2 deg via a linear 13.08:1 ratio. The real rack is variable ratio.
 
 ## 5. Reopen and re-import (executed, `tools/validate.py`)
 
-- Master reopened: True; tagged objects 528; IDs unique: True; manifest IDs 528; missing in blend []; missing in manifest []; objects lacking required properties: [].
+- Master reopened: True; tagged objects 544; IDs unique: True; manifest IDs 544; missing in blend []; missing in manifest []; objects lacking required properties: [].
 - Units METRIC, scale 1.0. View layers: Assembled, Exterior hidden, Transparent body, Underbody, Engine bay, Cabin, Exploded + cutaways, Powertrain focus, Datums + factory envelope.
-- Actions: OPEN_door_front_L, OPEN_door_front_R, OPEN_door_rear_L, OPEN_door_rear_R, OPEN_fuel, OPEN_hood, OPEN_trunk, STEER_FL, STEER_FR. Drivers: 665.
+- Actions: OPEN_door_front_L, OPEN_door_front_R, OPEN_door_rear_L, OPEN_door_rear_R, OPEN_fuel, OPEN_hood, OPEN_trunk, STEER_FL, STEER_FR. Drivers: 693.
 - Explode after reopen: hood offset at explode=1 [0.3, 0.0, 0.9] m, at 0 [0.0, 0.0, 0.0] m -> reversible: True. Drivers are simple expressions, so they run without enabling Python. The `accord_views.py` panel needs *Auto Run Python Scripts* or **Run Script**.
 - Future concepts excluded from Assembled: True.
 
 | GLB | Size (KB) | Meshes | Nodes with part_id | All meshes tagged | Bbox = blend (1 mm) | Orientation | Animations | Glass/lens alpha, transmission |
 |---|---:|---:|---:|---|---|---|---:|---|
-| accord_exterior_light.glb | 4185 | 126 | 139 | True | True | {'nose_is_plus_x': True, 'roof_is_plus_z': True, 'width_is_y': True} | 9 | 0.28/0.9, 0.25/0.95 |
-| sys_10_exterior.glb | 3775 | 90 | 97 | True | - | - | 7 | 0.28/0.9, 0.25/0.95 |
+| accord_exterior_light.glb | 4316 | 142 | 155 | True | True | {'nose_is_plus_x': True, 'roof_is_plus_z': True, 'width_is_y': True} | 9 | 0.28/0.9, 0.25/0.95 |
+| sys_10_exterior.glb | 3905 | 106 | 113 | True | - | - | 7 | 0.28/0.9, 0.25/0.95 |
 | sys_20_structure.glb | 42 | 24 | 24 | True | - | - | 0 | - |
-| sys_30_cabin.glb | 198 | 60 | 61 | True | - | - | 0 | - |
+| sys_30_cabin.glb | 201 | 60 | 65 | True | - | - | 0 | - |
 | sys_40_engine.glb | 153 | 40 | 41 | True | - | - | 0 | - |
 | sys_45_engine_cutaway_timing.glb | 313 | 73 | 75 | True | - | - | 0 | - |
 | sys_50_transaxle_axles.glb | 66 | 18 | 18 | True | - | - | 0 | - |

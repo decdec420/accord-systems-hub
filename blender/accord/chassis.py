@@ -317,7 +317,7 @@ def build_structure(M):
                                    (f"STR-ROCKER-IN-{side}", "Side sill inner", (-1.55, sgn * 0.82, 0.26), (2.0, 0.10, 0.14)),
                                    (f"STR-TOWER-F-{side}", "Front damper housing (strut tower)", (-0.08, sgn * 0.58, 0.70), (0.22, 0.14, 0.30)),
                                    (f"STR-WHEELHOUSE-R-{side}", "Rear inner wheelhouse", (D.X_RA, sgn * 0.62, 0.55), (0.80, 0.10, 0.40)),
-                                   (f"STR-BPILLAR-IN-{side}", "B-pillar inner", (-1.62, sgn * 0.78, 0.95), (0.06, 0.05, 0.80))):
+                                   (f"STR-BPILLAR-IN-{side}", "B-pillar inner", (-1.68, sgn * 0.76, 0.95), (0.05, 0.04, 0.78))):
             o = C.box(nm, size, loc, material=S)
             C.tag(o, pid, nm, "Structure", "20_STRUCTURE", side, "approximate", "placeholder", ("NONE",), "", "Steel", "Body-in-white",
                   limit=lim, explode=(0, sgn * 0.2, -0.25))

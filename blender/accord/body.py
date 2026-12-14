@@ -15,6 +15,7 @@ from . import datums as D
 
 GAP = 0.004  # 4 mm panel gap (APPROX, typical; measure your car's door gaps)
 DOOR_PIVOTS = {}
+FRONT_HIT = [None]
 
 
 # ---------------------------------------------------------------------------
@@ -418,6 +419,8 @@ def gh_classify(p):
         return "roof"
     if x > X_B_PILLAR[0] and not _below(GH["a_line"], p):
         return "a_pillar_" + sgn
+    if door_front_s(x, z) > 0:
+        return "a_pillar_" + sgn                  # ahead of the front-door cut: fixed A-pillar base
     above_belt = not _below(GH["belt"], p)
     if X_B_PILLAR[0] + 0.025 < x < X_GLASS_F and above_belt and _below(GH["a_glass"], p) and _below(GH["roof_f"], p):
         return "glass_front_" + sgn
@@ -438,7 +441,7 @@ def _gh_planes():
     _gh_setup()
     ps = [_plane_x(X_WS_TOP), _plane_x(X_BL_TOP), _plane_x(X_B_PILLAR[0]), _plane_x(X_B_PILLAR[1]), _plane_x(X_B_PILLAR[1] - 0.03),
           _plane_x(X_B_PILLAR[0] + 0.025), _plane_x(X_QTR[0]), _plane_x(X_QTR[1]), _plane_x(X_QTR[2]), _plane_x(X_RDOOR_R),
-          _plane_x(X_GLASS_F)]
+          _plane_x(X_GLASS_F), ((1, 0, 0.05), X_FDOOR_F + 0.0475)]
     for k in ("belt", "a_line", "a_glass", "roof_f", "roof_r", "c_line"):
         ps.append(GH[k])
     for sgn in (1, -1):
@@ -589,8 +592,8 @@ def build(M):
                   f"{label} door {side}", limit="Shape is a placeholder pull-handle", explode=(0, sgn * 0.85, 0))
             C.parent_keep(h, piv)
             # latch + striker (hardware placeholders)
-            lx = X_B_PILLAR[0] + 0.01 if pos == "front" else X_RDOOR_KICK - 0.02
-            la = C.box(f"{label} door latch", (0.03, 0.06, 0.09), (lx, sgn * (W(lx) * 0.94 - 0.02), 0.86), material=M["steel_bare"])
+            lx = X_B_PILLAR[0] + 0.035 if pos == "front" else X_RDOOR_R + 0.035
+            la = C.box(f"{label} door latch", (0.03, 0.05, 0.08), (lx, sgn * (W(lx) * 0.95 - 0.045), 0.80), material=M["steel_bare"])
             C.tag(la, f"{pid}-LATCH", f"{label} door latch", "Closures", "10.2b_Doors", side, "oem_documented", "placeholder",
                   ("HN2012",), "Identity: HPN door_locks_outer_handle", "Steel/plastic", f"{label} door {side}", limit="Envelope only")
             C.parent_keep(la, piv)
@@ -666,25 +669,81 @@ def build_lamps(parts, M):
 
 def build_trim(M):
     paint = M["paint"]
-    # Grille (2011-12 sedan front: chrome; slat pattern unverified)
-    g = C.box("Front grille", (0.03, 0.80, 0.13), (XF - 0.075, 0, 0.67), material=M["chrome"], bevel=0.01)
-    C.tag(g, "EXT-GRILLE", "Front grille", "Exterior", "10.5_Trim_Badges_Mirrors", "C", "approximate", "placeholder",
-          ("NONE",), "Exists on all trims; 2011-12 face-lift pattern must be confirmed from your front photo", "Chrome-plated ABS",
-          "Front end", limit="Slab placeholder: slat count/finish unverified (no front photo yet)", explode=(0.6, 0, 0))
-    for i in range(3):
-        s = C.box(f"Grille slat {i + 1}", (0.012, 0.76, 0.016), (XF - 0.06, 0, 0.625 + i * 0.04), material=M["gloss_black"])
-        C.tag(s, f"EXT-GRILLE-SLAT{i + 1}", f"Grille slat {i + 1}", "Exterior", "10.5_Trim_Badges_Mirrors", "C", "unknown", "placeholder",
-              ("NONE",), "Count/shape unknown", "Plastic", "Front end", limit="Illustrative slat", explode=(0.65, 0, 0))
-    em = C.cyl("Front H emblem", 0.04, 0.012, (XF - 0.055, 0, 0.67), axis="X", material=M["chrome"])
-    em.scale = (1, 1.3, 1)
-    C.tag(em, "EXT-BADGE-H-F", "Front 'H' emblem", "Exterior", "10.5_Trim_Badges_Mirrors", "C", "approximate", "placeholder",
-          ("NONE",), "Honda emblem present on all trims", "Chrome ABS", "Front end", limit="Ellipse placeholder", explode=(0.7, 0, 0))
+    # ---- 2011-12 front fascia, scaled from Honda's front-view drawing (CH_BODYSPEC) and seated on the
+    #      model's own front surface by ray casting, so every piece follows the bumper/hood curvature.
+    from mathutils.bvhtree import BVHTree
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    verts, polys = [], []
+    for o in bpy.data.objects:
+        if o.get("part_id") in ("EXT-BUMPER-F", "EXT-HOOD", "EXT-HEADLAMP-L-LENS", "EXT-HEADLAMP-R-LENS"):
+            oe = o.evaluated_get(dg)
+            me = oe.to_mesh()
+            off = len(verts)
+            verts += [oe.matrix_world @ v.co for v in me.vertices]
+            polys += [tuple(off + i for i in p.vertices) for p in me.polygons]
+            oe.to_mesh_clear()
+    front = BVHTree.FromPolygons(verts, polys)
+
+    def hit(y, z):
+        r = front.ray_cast(Vector((XF + 0.5, y, z)), Vector((-1, 0, 0)), 2.0)
+        return (r[0], r[1]) if r[0] is not None else (Vector((XF - 0.05, y, z)), Vector((1, 0, 0)))
+
+    def strip(name, y0, y1, z, h, depth, mat, nseg=10, proud=0.004):
+        parts = []
+        for i in range(nseg):
+            ya, yb = y0 + (y1 - y0) * i / nseg, y0 + (y1 - y0) * (i + 1) / nseg
+            pt, nrm = hit((ya + yb) / 2, z)
+            bx = C.box(name, (depth, abs(yb - ya) * 1.02, h), tuple(pt + nrm * (proud - depth / 2)), material=mat)
+            bx.rotation_euler = nrm.to_track_quat("X", "Z").to_euler()
+            parts.append(bx)
+        return C.join(parts, name)
+
+    fascia = [  # (pid, name, y-half-width, z-centre, height, depth, material, evidence, detail)
+        ("EXT-GRILLE", "Front grille backing (2011-12)", 0.39, 0.63, 0.15, 0.03, M["gloss_black"], "oem_documented",
+         "Trapezoid grille, top 0.81 m wide at z 0.70, bottom 0.70 m at z 0.56 (traced)"),
+        ("EXT-GRILLE-SURROUND-T", "Grille surround - top bar", 0.405, 0.700, 0.016, 0.02, M["chrome"], "oem_documented", "Chrome finish UNVERIFIED"),
+        ("EXT-GRILLE-SURROUND-B", "Grille surround - bottom bar", 0.35, 0.560, 0.014, 0.02, M["chrome"], "oem_documented", "Chrome finish UNVERIFIED"),
+        ("EXT-INTAKE-LOWER", "Lower intake grille (2 x 5 grid)", 0.385, 0.35, 0.12, 0.025, M["black_plastic"], "oem_documented",
+         "Lower intake 0.77 m wide, z 0.29-0.41 (traced); 2 rows x 5 cells"),
+    ]
+    for pid, nm, hw, zc, h, dep, mat, ev, det in fascia:
+        o = strip(nm, -hw, hw, zc, h, dep, mat)
+        C.tag(o, pid, nm, "Exterior", "10.5_Trim_Badges_Mirrors", "C", ev, "approximate", ("CH_BODYSPEC",), det, mat.name, "Front end",
+              limit="Outline scaled from Honda's front-view drawing (+/-5 mm); depth/relief not sourced", explode=(0.6, 0, 0))
+    for i, zc in enumerate((0.585, 0.615, 0.645, 0.675)):
+        hw = 0.35 + (zc - 0.56) / 0.14 * 0.05
+        o = strip(f"Grille bar {i + 1}", -hw, hw, zc, 0.012, 0.012, M["chrome"], proud=0.012)
+        C.tag(o, f"EXT-GRILLE-BAR{i + 1}", f"Grille horizontal bar {i + 1}", "Exterior", "10.5_Trim_Badges_Mirrors", "C", "oem_documented",
+              "approximate", ("CH_BODYSPEC",), "4 horizontal bars per the factory front view; chrome finish UNVERIFIED", "Plated ABS",
+              "Front end", limit="Bar section illustrative", explode=(0.65, 0, 0))
+    for r, zc in enumerate((0.32, 0.38)):
+        for c in range(5):
+            ya = -0.385 + c * 0.154
+            o = strip(f"Lower intake cell r{r + 1}c{c + 1}", ya + 0.008, ya + 0.146, zc, 0.05, 0.01, M["black_plastic"], nseg=2, proud=-0.006)
+            C.tag(o, f"EXT-INTAKE-CELL-{r + 1}{c + 1}", "Lower intake grid cell", "Exterior", "10.5_Trim_Badges_Mirrors", "C",
+                  "oem_documented", "approximate", ("CH_BODYSPEC",), "2 x 5 grid (traced)", "PP", "Front end",
+                  limit="Recessed cell placeholder", explode=(0.6, 0, -0.05))
+    for side, sgn in (("L", 1), ("R", -1)):
+        y0, y1 = (0.44, 0.76) if sgn > 0 else (-0.76, -0.44)
+        o = strip("Lower side bezel (fog-lamp blank)", y0, y1, 0.37, 0.10, 0.02, M["black_plastic"], nseg=6, proud=-0.002)
+        C.tag(o, f"EXT-BEZEL-{side}", "Lower side bezel - fog-lamp blank (no fog lamps on LX)", "Exterior", "10.5_Trim_Badges_Mirrors", side,
+              "oem_documented", "approximate", ("CH_BODYSPEC", "HN2012"), "Recess outline traced; HN2012: fog lights NOT on LX", "PP",
+              "Front end", limit="Blank bezel; verify on your car", explode=(0.6, sgn * 0.2, 0))
+    pt, nrm = hit(0.0, 0.63)
+    em = C.cyl("Front H emblem", 0.045, 0.014, tuple(pt + nrm * 0.016), axis="X", material=M["chrome"])
+    em.rotation_euler = nrm.to_track_quat("X", "Z").to_euler()
+    em.scale = (1, 1.25, 0.95)
+    C.tag(em, "EXT-BADGE-H-F", "Front 'H' emblem", "Exterior", "10.5_Trim_Badges_Mirrors", "C", "oem_documented", "approximate",
+          ("CH_BODYSPEC",), "Centred in the grille per the factory front view", "Chrome ABS", "Front end", limit="Ellipse form",
+          explode=(0.7, 0, 0))
     em = C.cyl("Rear H emblem", 0.034, 0.012, (XR + 0.02, 0, 0.985), axis="X", material=M["chrome"])
     em.scale = (1, 1.3, 1)
     C.tag(em, "EXT-BADGE-H-R", "Rear 'H' emblem", "Exterior", "10.5_Trim_Badges_Mirrors", "C", "approximate", "placeholder",
           ("NONE",), "", "Chrome ABS", "Trunk lid assembly", limit="Ellipse placeholder; trunk scripts (ACCORD/LX) unverified", explode=(-0.7, 0, 0.6))
+    FRONT_HIT[0] = hit
     # Licence plates: blank placeholders only (privacy).
-    for nm, x, z, pid in (("Front licence plate bracket (blank)", XF + 0.004, 0.44, "EXT-PLATE-F"),
+    for nm, x, z, pid in (("Front licence plate bracket (blank)", FRONT_HIT[0](0.0, 0.45)[0].x + 0.004, 0.45, "EXT-PLATE-F"),
                           ("Rear licence plate (blank)", XR - 0.006, 0.845, "EXT-PLATE-R")):
         pl = C.box(nm, (0.006, 0.305, 0.152), (x, 0, z), material=M["black_plastic"])
         C.tag(pl, pid, nm, "Exterior", "10.5_Trim_Badges_Mirrors", "C", "approximate", "placeholder", ("NONE",),

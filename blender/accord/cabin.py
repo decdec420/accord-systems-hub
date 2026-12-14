@@ -15,10 +15,10 @@ def _t(o, pid, nm, cname, side, ev, gm, src, det, mat, asm, lim, layer="factory"
 def build(M):
     P, IP = M["interior_plastic"], "30.1_Dash_Controls"
     # Instrument panel layers
-    ip = C.box("Instrument panel upper", (0.62, 1.52, 0.14), (-0.86, 0.0, 0.93), material=P, bevel=0.04)
+    ip = C.box("Instrument panel upper", (0.55, 1.52, 0.12), (-0.83, 0.0, 0.96), material=P, bevel=0.04)
     _t(ip, "CAB-IP-UPPER", "Instrument panel (upper pad)", IP, "C", "oem_documented", "approximate", ("OM69",),
        "OM p.69 layout", "TPO skin/PP", "Instrument panel", "Envelope; contours APPROX")
-    ipl = C.box("Instrument panel lower", (0.40, 1.50, 0.22), (-1.00, 0.0, 0.74), material=P, bevel=0.03)
+    ipl = C.box("Instrument panel lower", (0.32, 1.42, 0.20), (-0.94, 0.0, 0.72), material=P, bevel=0.03)
     _t(ipl, "CAB-IP-LOWER", "Instrument panel lower / knee panels", IP, "C", "oem_documented", "approximate", ("OM69",), "",
        "PP", "Instrument panel", "Envelope")
     hood = C.box("Meter hood", (0.18, 0.42, 0.07), (-1.15, 0.38, 1.0), material=P, bevel=0.03)
@@ -56,16 +56,16 @@ def build(M):
     # Centre stack: LX audio + manual HVAC
     cs = C.box("Centre stack panel", (0.05, 0.30, 0.34), (-1.20, 0.0, 0.82), rot=(0, 0.15, 0), material=P, bevel=0.01)
     _t(cs, "CAB-CENTRESTACK", "Centre panel (LX)", IP, "C", "oem_documented", "approximate", ("OM69",), "", "PP", "Centre stack", "APPROX")
-    au = C.box("Audio unit (1CD)", (0.04, 0.20, 0.10), (-1.17, 0.0, 0.87), rot=(0, 0.15, 0), material=M["gloss_black"])
+    au = C.box("Audio unit (1CD)", (0.04, 0.20, 0.10), (-1.245, 0.0, 0.87), rot=(0, 0.15, 0), material=M["gloss_black"])
     _t(au, "CAB-RADIO", "Stock audio unit: 160 W AM/FM/CD, 6 speakers, MP3/WMA, aux jack, USB (LX)", IP, "C", "oem_documented", "placeholder",
        ("HN2012", "OM69"), "HN2012 LX audio; HPN 'audio_unit_1cd' group in the LX catalog", "PS/PC", "Audio",
        "Button/knob layout needs a photo; NO touchscreen on the current dash (see 95_FUTURE_CONCEPTS)", explode=(0.4, 0, 0.3))
-    disp = C.box("Audio display", (0.005, 0.12, 0.03), (-1.148, 0.0, 0.895), rot=(0, 0.15, 0), material=M["display"])
+    disp = C.box("Audio display", (0.005, 0.12, 0.03), (-1.268, 0.0, 0.895), rot=(0, 0.15, 0), material=M["display"])
     _t(disp, "CAB-RADIO-DISPLAY", "Audio display window", IP, "C", "oem_documented", "placeholder", ("HN2012",), "", "LCD", "Audio",
        "Placeholder", explode=(0.42, 0, 0.3))
     for i, (dy, nm) in enumerate(((0.08, "Fan control dial"), (0.0, "Mode / A/C / MAX A/C / recirc / defog buttons"), (-0.08, "Temperature control dial"))):
-        o = (C.cyl(nm, 0.025, 0.02, (-1.16, dy, 0.76), axis="X", material=M["black_plastic"]) if "dial" in nm
-             else C.box(nm, (0.015, 0.08, 0.05), (-1.16, dy, 0.76), material=M["black_plastic"]))
+        o = (C.cyl(nm, 0.025, 0.02, (-1.24, dy, 0.76), axis="X", material=M["black_plastic"]) if "dial" in nm
+             else C.box(nm, (0.015, 0.08, 0.05), (-1.235, dy, 0.76), material=M["black_plastic"]))
         _t(o, f"CAB-HVAC-{i + 1}", nm, IP, "C", "oem_documented", "placeholder", ("OM412", "HN2012"),
            "OM p.125 (Vents, Heating and A/C): fan dial, temperature dial, A/C, MAX A/C, recirc, rear defogger (non-heated mirrors on U.S. LX)",
            "PP", "HVAC controls", "Arrangement APPROX", explode=(0.4, 0, 0.2))
@@ -118,16 +118,22 @@ def build(M):
            "Rear seat", "Envelope", explode=(-0.3, 0, 0.7))
     # Door cards (4) with switches
     for side, sgn in (("L", 1), ("R", -1)):
-        for pos, x in (("F", -1.12), ("R", -2.05)):
-            dc = C.box("Door trim panel", (0.80 if pos == "F" else 0.70, 0.03, 0.55), (x - 0.25, sgn * 0.80, 0.70), material=P, bevel=0.01)
+        from . import body as _B
+        for pos, x0, x1 in (("F", _B.X_FDOOR_F - 0.07, _B.X_B_PILLAR[0] + 0.012), ("R", _B.X_B_PILLAR[1] - 0.04, _B.X_RDOOR_KICK - 0.03)):
+            x = (x0 + x1) / 2
+            dc = C.box("Door trim panel", (abs(x1 - x0), 0.03, 0.48), (x, sgn * 0.765, 0.66), material=P, bevel=0.01)
             _t(dc, f"CAB-DOORCARD-{pos}{side}", f"{'Front' if pos == 'F' else 'Rear'} door lining", "30.3_Trim_Trunk", side, "oem_documented",
                "approximate", ("HN2012",), "HPN rear_door_lining etc.", "PP/cloth insert", f"{'Front' if pos == 'F' else 'Rear'} door {side}",
                "Envelope", explode=(0, sgn * 0.9, 0))
-            sw_ = C.box("Power window switch", (0.10 if (pos == "F" and side == "L") else 0.05, 0.04, 0.02), (x - 0.30, sgn * 0.77, 0.83), material=M["black_plastic"])
+            sw_ = C.box("Power window switch", (0.10 if (pos == "F" and side == "L") else 0.05, 0.04, 0.02), (x - 0.10, sgn * 0.745, 0.80), material=M["black_plastic"])
             det = ("Driver master switch: auto up/down on DRIVER window only (HN2012 LX), lock switch" if (pos == "F" and side == "L")
                    else "Single window switch (non-illuminated on LX per HN2012)")
             _t(sw_, f"CAB-WINSW-{pos}{side}", "Power window switch" + (" (master)" if (pos == "F" and side == "L") else ""), "30.3_Trim_Trunk", side,
                "oem_documented", "placeholder", ("HN2012",), det, "PP", f"Door {pos}{side}", "Placeholder", explode=(0, sgn * 0.95, 0))
+            piv = _B.DOOR_PIVOTS.get(("front" if pos == "F" else "rear", side))
+            if piv is not None:          # trim + switch swing with the door
+                C.parent_keep(dc, piv)
+                C.parent_keep(sw_, piv)
     # Headliner, visors, dome
     hl = C.box("Headliner", (1.40, 1.05, 0.01), (-1.88, 0.0, 1.38), material=M["headliner"])
     _t(hl, "CAB-HEADLINER", "Headliner", "30.3_Trim_Trunk", "C", "oem_documented", "approximate", ("NONE",), "No moonroof on LX (HN2012)",
