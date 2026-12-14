@@ -134,7 +134,7 @@ def materials():
     M = {}
     M["paint"] = mat("PAINT_UNCONFIRMED (clear-coat, neutral grey placeholder)", (0.42, 0.44, 0.46), 0.6, 0.28, coat=1.0)
     M["black_plastic"] = mat("Coated plastic - black textured", (0.025, 0.025, 0.027), 0.0, 0.7)
-    M["gloss_black"] = mat("Coated plastic - gloss black", (0.01, 0.01, 0.012), 0.0, 0.2, coat=0.5)
+    M["gloss_black"] = mat("Coated plastic - gloss black", (0.035, 0.035, 0.04), 0.0, 0.2, coat=0.5)
     M["chrome"] = mat("Chrome plate", (0.9, 0.9, 0.92), 1.0, 0.08)
     M["glass"] = mat("Glass - green tint", (0.55, 0.65, 0.62), 0.0, 0.03, alpha=0.28, transmission=0.9, ior=1.52)
     M["glass_dark"] = mat("Glass - privacy/backlight tint", (0.3, 0.35, 0.34), 0.0, 0.03, alpha=0.4, transmission=0.8, ior=1.52)
@@ -154,7 +154,7 @@ def materials():
     M["alu_dark"] = mat("Cast aluminium - aged", (0.42, 0.42, 0.42), 0.8, 0.55)
     M["engine_cover"] = mat("Engine cover / head cover - black plastic", (0.035, 0.035, 0.04), 0.0, 0.45)
     M["cloth"] = mat("Cloth upholstery - colour unconfirmed (grey)", (0.22, 0.22, 0.23), 0.0, 0.95)
-    M["interior_plastic"] = mat("Interior plastic - colour unconfirmed (dark)", (0.06, 0.06, 0.065), 0.0, 0.6)
+    M["interior_plastic"] = mat("Interior plastic - colour unconfirmed (mid grey placeholder)", (0.20, 0.20, 0.21), 0.0, 0.6)
     M["carpet"] = mat("Carpet - colour unconfirmed", (0.05, 0.05, 0.055), 0.0, 1.0)
     M["headliner"] = mat("Headliner fabric - colour unconfirmed", (0.55, 0.53, 0.5), 0.0, 1.0)
     M["copper"] = mat("Copper/brass", (0.75, 0.45, 0.25), 1.0, 0.35)

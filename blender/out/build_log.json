@@ -1,0 +1,142 @@
+{
+ "build_seconds": 6.9,
+ "parts": 528,
+ "objects": 626,
+ "explode_drivers": 665,
+ "view_layers": [
+  "Assembled",
+  "Exterior hidden",
+  "Transparent body",
+  "Underbody",
+  "Engine bay",
+  "Cabin",
+  "Exploded + cutaways",
+  "Powertrain focus",
+  "Datums + factory envelope"
+ ],
+ "poses": {
+  "hood": {
+   "pivot": "Hood hinge pivot",
+   "open_deg": -48.0,
+   "note": "illustrative 48 deg (prop-rod angle not documented)"
+  },
+  "trunk": {
+   "pivot": "Trunk lid hinge pivot",
+   "open_deg": 62.0,
+   "note": "illustrative 62 deg"
+  },
+  "fuel": {
+   "pivot": "Fuel door hinge pivot .L",
+   "open_deg": -80.0,
+   "note": "illustrative"
+  },
+  "door_front_L": {
+   "pivot": "Front door hinge axis .L",
+   "open_deg": -66.0,
+   "note": "illustrative (check-strap travel not documented)"
+  },
+  "door_rear_L": {
+   "pivot": "Rear door hinge axis .L",
+   "open_deg": -70.0,
+   "note": "illustrative (check-strap travel not documented)"
+  },
+  "door_front_R": {
+   "pivot": "Front door hinge axis .R",
+   "open_deg": 66.0,
+   "note": "illustrative (check-strap travel not documented)"
+  },
+  "door_rear_R": {
+   "pivot": "Rear door hinge axis .R",
+   "open_deg": 70.0,
+   "note": "illustrative (check-strap travel not documented)"
+  }
+ },
+ "manifest_rows": 528,
+ "blend_bytes": 4028296,
+ "exports": {
+  "accord_exterior_light.glb": {
+   "collections": [
+    "10_EXTERIOR",
+    "60.1_Wheels_Tires"
+   ],
+   "objects": 143,
+   "bytes": 4090096
+  },
+  "sys_10_exterior.glb": {
+   "collections": [
+    "10_EXTERIOR"
+   ],
+   "objects": 101,
+   "bytes": 3670008
+  },
+  "sys_20_structure.glb": {
+   "collections": [
+    "20_STRUCTURE"
+   ],
+   "objects": 24,
+   "bytes": 42868
+  },
+  "sys_30_cabin.glb": {
+   "collections": [
+    "30_CABIN"
+   ],
+   "objects": 61,
+   "bytes": 202864
+  },
+  "sys_40_engine.glb": {
+   "collections": [
+    "40.0_Engine_Shells",
+    "40.1_Engine_Exterior",
+    "40.2_Engine_Bay_Accessories"
+   ],
+   "objects": 41,
+   "bytes": 156300
+  },
+  "sys_45_engine_cutaway_timing.glb": {
+   "collections": [
+    "40.3_Engine_Internals_Cutaway",
+    "40.4_Timing_Balancer",
+    "40.5_Engine_Cutaway_Shells"
+   ],
+   "objects": 75,
+   "bytes": 320260
+  },
+  "sys_50_transaxle_axles.glb": {
+   "collections": [
+    "50.1_Transaxle_Case",
+    "50.2_Front_Axles"
+   ],
+   "objects": 18,
+   "bytes": 68016
+  },
+  "sys_55_transaxle_explanatory.glb": {
+   "collections": [
+    "50.3_Transaxle_Internals_Explanatory"
+   ],
+   "objects": 31,
+   "bytes": 354676
+  },
+  "sys_60_chassis.glb": {
+   "collections": [
+    "60_CHASSIS"
+   ],
+   "objects": 112,
+   "bytes": 1378720
+  },
+  "sys_70_underbody_systems.glb": {
+   "collections": [
+    "70_UNDERBODY_SYSTEMS"
+   ],
+   "objects": 35,
+   "bytes": 113824
+  },
+  "sys_80_schematic_overlays.glb": {
+   "collections": [
+    "80_SCHEMATIC_OVERLAYS"
+   ],
+   "objects": 25,
+   "bytes": 206376
+  }
+ },
+ "total_seconds": 48.2
+}

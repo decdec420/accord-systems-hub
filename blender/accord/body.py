@@ -390,7 +390,7 @@ def gh_classify(p):
         return "glass_rear_" + sgn
     if -2.62 < x <= -2.50 and above_belt and _below(GH["c_line"], p) and _below(GH["roof_r"], p):
         return "glass_rear_fixed_" + sgn
-    if X_B_PILLAR[0] <= x <= X_B_PILLAR[1] - 0.03:
+    if X_B_PILLAR[1] <= x <= X_B_PILLAR[0]:
         return "b_pillar_" + sgn
     if x > X_B_PILLAR[0]:
         return "frame_front_" + sgn
@@ -401,7 +401,8 @@ def gh_classify(p):
 
 def _gh_planes():
     _gh_setup()
-    ps = [_plane_x(X_WS_TOP), _plane_x(X_BL_TOP), _plane_x(X_B_PILLAR[0]), _plane_x(X_B_PILLAR[1] - 0.03), _plane_x(X_B_PILLAR[0] + 0.025),
+    ps = [_plane_x(X_WS_TOP), _plane_x(X_BL_TOP), _plane_x(X_B_PILLAR[0]), _plane_x(X_B_PILLAR[1]), _plane_x(X_B_PILLAR[1] - 0.03),
+          _plane_x(X_B_PILLAR[0] + 0.025),
           _plane_x(-2.50), _plane_x(-2.62), _plane_x(X_RDOOR_R), _plane_x(-0.70)]
     for k in ("belt", "a_line", "a_glass", "roof_f", "roof_r", "c_line"):
         ps.append(GH[k])

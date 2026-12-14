@@ -1,0 +1,422 @@
+[
+ {
+  "file": "ortho_front.png",
+  "camera": "CAM Front ortho",
+  "layer": "Datums + factory envelope",
+  "w": 1200,
+  "h": 900,
+  "type": "ORTHO",
+  "ortho_scale": 2.299999952316284,
+  "loc": [
+   9.0,
+   0.0,
+   0.7400000095367432
+  ],
+  "rot": [
+   1.5707963705062866,
+   0.0,
+   1.5707963705062866
+  ],
+  "frame": 1,
+  "explode": 0.0
+ },
+ {
+  "file": "ortho_rear.png",
+  "camera": "CAM Rear ortho",
+  "layer": "Datums + factory envelope",
+  "w": 1200,
+  "h": 900,
+  "type": "ORTHO",
+  "ortho_scale": 2.299999952316284,
+  "loc": [
+   -12.0,
+   0.0,
+   0.7400000095367432
+  ],
+  "rot": [
+   1.5707963705062866,
+   0.0,
+   -1.5707963705062866
+  ],
+  "frame": 1,
+  "explode": 0.0
+ },
+ {
+  "file": "ortho_side_left.png",
+  "camera": "CAM Left (driver) side ortho",
+  "layer": "Datums + factory envelope",
+  "w": 2000,
+  "h": 800,
+  "type": "ORTHO",
+  "ortho_scale": 5.400000095367432,
+  "loc": [
+   -1.4900000095367432,
+   9.0,
+   0.7400000095367432
+  ],
+  "rot": [
+   1.5707963705062866,
+   0.0,
+   3.1415927410125732
+  ],
+  "frame": 1,
+  "explode": 0.0
+ },
+ {
+  "file": "ortho_top.png",
+  "camera": "CAM Top ortho",
+  "layer": "Datums + factory envelope",
+  "w": 2000,
+  "h": 900,
+  "type": "ORTHO",
+  "ortho_scale": 5.400000095367432,
+  "loc": [
+   -1.4900000095367432,
+   0.0,
+   9.0
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "frame": 1,
+  "explode": 0.0
+ },
+ {
+  "file": "ext_34_front.png",
+  "camera": "CAM Exterior 3/4 front",
+  "layer": "Assembled",
+  "w": 1600,
+  "h": 900,
+  "type": "PERSP",
+  "ortho_scale": 6.0,
+  "loc": [
+   3.5999999046325684,
+   4.800000190734863,
+   2.0
+  ],
+  "rot": [
+   1.3694593906402588,
+   -1.1716182513055173e-07,
+   2.345885753631592
+  ],
+  "frame": 1,
+  "explode": 0.0
+ },
+ {
+  "file": "ext_34_rear.png",
+  "camera": "CAM Exterior 3/4 rear",
+  "layer": "Assembled",
+  "w": 1600,
+  "h": 900,
+  "type": "PERSP",
+  "ortho_scale": 6.0,
+  "loc": [
+   -6.599999904632568,
+   -4.400000095367432,
+   1.899999976158142
+  ],
+  "rot": [
+   1.3780344724655151,
+   1.0993684185223174e-08,
+   -0.8491414785385132
+  ],
+  "frame": 1,
+  "explode": 0.0
+ },
+ {
+  "file": "ext_open_poses.png",
+  "camera": "CAM Exterior 3/4 front",
+  "layer": "Assembled",
+  "w": 1600,
+  "h": 900,
+  "type": "PERSP",
+  "ortho_scale": 6.0,
+  "loc": [
+   3.5999999046325684,
+   4.800000190734863,
+   2.0
+  ],
+  "rot": [
+   1.3694593906402588,
+   -1.1716182513055173e-07,
+   2.345885753631592
+  ],
+  "frame": 30,
+  "explode": 0.0
+ },
+ {
+  "file": "transparent_body.png",
+  "camera": "CAM Exterior 3/4 front",
+  "layer": "Transparent body",
+  "w": 1600,
+  "h": 900,
+  "type": "PERSP",
+  "ortho_scale": 6.0,
+  "loc": [
+   3.5999999046325684,
+   4.800000190734863,
+   2.0
+  ],
+  "rot": [
+   1.3694593906402588,
+   -1.1716182513055173e-07,
+   2.345885753631592
+  ],
+  "frame": 1,
+  "explode": 0.0
+ },
+ {
+  "file": "exterior_hidden.png",
+  "camera": "CAM Exterior 3/4 front",
+  "layer": "Exterior hidden",
+  "w": 1600,
+  "h": 900,
+  "type": "PERSP",
+  "ortho_scale": 6.0,
+  "loc": [
+   3.5999999046325684,
+   4.800000190734863,
+   2.0
+  ],
+  "rot": [
+   1.3694593906402588,
+   -1.1716182513055173e-07,
+   2.345885753631592
+  ],
+  "frame": 1,
+  "explode": 0.0
+ },
+ {
+  "file": "engine_bay.png",
+  "camera": "CAM Engine bay",
+  "layer": "Engine bay",
+  "w": 1600,
+  "h": 900,
+  "type": "PERSP",
+  "ortho_scale": 6.0,
+  "loc": [
+   1.899999976158142,
+   -0.8999999761581421,
+   2.200000047683716
+  ],
+  "rot": [
+   0.873033344745636,
+   -2.2863897441993686e-08,
+   1.0957856178283691
+  ],
+  "frame": 1,
+  "explode": 0.0
+ },
+ {
+  "file": "cabin.png",
+  "camera": "CAM Cabin",
+  "layer": "Cabin",
+  "w": 1600,
+  "h": 900,
+  "type": "PERSP",
+  "ortho_scale": 6.0,
+  "loc": [
+   -2.5999999046325684,
+   0.0,
+   1.25
+  ],
+  "rot": [
+   1.3101938962936401,
+   -1.7932784146523773e-08,
+   -1.570796251296997
+  ],
+  "frame": 1,
+  "explode": 0.0
+ },
+ {
+  "file": "underbody.png",
+  "camera": "CAM Underbody",
+  "layer": "Underbody",
+  "w": 1600,
+  "h": 900,
+  "type": "PERSP",
+  "ortho_scale": 6.0,
+  "loc": [
+   -1.399999976158142,
+   -1.5,
+   -3.5999999046325684
+  ],
+  "rot": [
+   2.7700748443603516,
+   -0.0,
+   0.0
+  ],
+  "frame": 1,
+  "explode": 0.0
+ },
+ {
+  "file": "exploded.png",
+  "camera": "CAM Exterior 3/4 front",
+  "layer": "Exploded + cutaways",
+  "w": 1600,
+  "h": 900,
+  "type": "PERSP",
+  "ortho_scale": 6.0,
+  "loc": [
+   3.5999999046325684,
+   4.800000190734863,
+   2.0
+  ],
+  "rot": [
+   1.3694593906402588,
+   -1.1716182513055173e-07,
+   2.345885753631592
+  ],
+  "frame": 1,
+  "explode": 1.0
+ },
+ {
+  "file": "cutaway_engine_timing.png",
+  "camera": "CAM Close VTC / timing",
+  "layer": "Powertrain focus",
+  "w": 1600,
+  "h": 900,
+  "type": "PERSP",
+  "ortho_scale": 6.0,
+  "loc": [
+   0.374652236700058,
+   -1.0499999523162842,
+   1.0564424991607666
+  ],
+  "rot": [
+   1.2081096172332764,
+   -3.6181567963922134e-08,
+   0.3217505216598511
+  ],
+  "frame": 1,
+  "explode": 0.0
+ },
+ {
+  "file": "cutaway_5at_developed.png",
+  "camera": "CAM AT developed section",
+  "layer": "Exploded + cutaways",
+  "w": 1600,
+  "h": 900,
+  "type": "PERSP",
+  "ortho_scale": 6.0,
+  "loc": [
+   1.600000023841858,
+   3.5999999046325684,
+   1.5
+  ],
+  "rot": [
+   1.1247601509094238,
+   4.4651454089716935e-08,
+   2.2621333599090576
+  ],
+  "frame": 1,
+  "explode": 0.0
+ },
+ {
+  "file": "close_starter.png",
+  "camera": "CAM Close starter",
+  "layer": "Powertrain focus",
+  "w": 1600,
+  "h": 900,
+  "type": "PERSP",
+  "ortho_scale": 6.0,
+  "loc": [
+   1.0884191989898682,
+   0.7100000381469727,
+   0.7505770921707153
+  ],
+  "rot": [
+   1.2587711811065674,
+   -9.472699069590362e-09,
+   2.203545331954956
+  ],
+  "frame": 1,
+  "explode": 0.0
+ },
+ {
+  "file": "close_o2_sensors.png",
+  "camera": "CAM Close O2 sensors",
+  "layer": "Powertrain focus",
+  "w": 1600,
+  "h": 900,
+  "type": "PERSP",
+  "ortho_scale": 6.0,
+  "loc": [
+   -0.3711572289466858,
+   -0.8500000238418579,
+   0.9130356907844543
+  ],
+  "rot": [
+   1.0034631490707397,
+   5.848463935365089e-09,
+   -0.17467224597930908
+  ],
+  "frame": 1,
+  "explode": 0.0
+ },
+ {
+  "file": "close_cv_axles.png",
+  "camera": "CAM Close front CV axles",
+  "layer": "Powertrain focus",
+  "w": 1600,
+  "h": 900,
+  "type": "PERSP",
+  "ortho_scale": 6.0,
+  "loc": [
+   0.5099999904632568,
+   -0.23499999940395355,
+   -1.1399999856948853
+  ],
+  "rot": [
+   2.7901477813720703,
+   9.337005479892468e-08,
+   1.5707963705062866
+  ],
+  "frame": 1,
+  "explode": 0.0
+ },
+ {
+  "file": "close_front_brake.png",
+  "camera": "CAM Close front brake",
+  "layer": "Powertrain focus",
+  "w": 1600,
+  "h": 900,
+  "type": "PERSP",
+  "ortho_scale": 6.0,
+  "loc": [
+   0.550000011920929,
+   1.3799999952316284,
+   0.5659999847412109
+  ],
+  "rot": [
+   1.2852121591567993,
+   2.4604032589081726e-08,
+   2.439335823059082
+  ],
+  "frame": 1,
+  "explode": 0.0
+ },
+ {
+  "file": "close_radio.png",
+  "camera": "CAM Close stock radio",
+  "layer": "Cabin",
+  "w": 1600,
+  "h": 900,
+  "type": "PERSP",
+  "ortho_scale": 6.0,
+  "loc": [
+   -1.7200000286102295,
+   -0.11999999731779099,
+   1.0099999904632568
+  ],
+  "rot": [
+   1.3270466327667236,
+   -1.8554134229020747e-08,
+   -1.3559811115264893
+  ],
+  "frame": 1,
+  "explode": 0.0
+ }
+]

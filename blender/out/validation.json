@@ -1,0 +1,394 @@
+{
+ "blend": {
+  "reopened": true,
+  "objects": 626,
+  "tagged_objects": 528,
+  "unique_ids": true,
+  "manifest_ids": 528,
+  "ids_missing_in_blend": [],
+  "ids_missing_in_manifest": [],
+  "view_layers": [
+   "Assembled",
+   "Exterior hidden",
+   "Transparent body",
+   "Underbody",
+   "Engine bay",
+   "Cabin",
+   "Exploded + cutaways",
+   "Powertrain focus",
+   "Datums + factory envelope"
+  ],
+  "actions": [
+   "OPEN_door_front_L",
+   "OPEN_door_front_R",
+   "OPEN_door_rear_L",
+   "OPEN_door_rear_R",
+   "OPEN_fuel",
+   "OPEN_hood",
+   "OPEN_trunk",
+   "STEER_FL",
+   "STEER_FR"
+  ],
+  "drivers": 665,
+  "unit_system": "METRIC",
+  "scale_length": 1.0,
+  "future_concepts_excluded_from_assembled": true,
+  "text_blocks": [
+   "accord_views.py",
+   "README_accord.txt"
+  ],
+  "missing_required_props": [],
+  "explode_hood_delta_at_1": [
+   0.3,
+   0.0,
+   0.9
+  ],
+  "explode_hood_delta_at_0": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "explode_reversible": true,
+  "exterior_bbox_min": [
+   -3.974,
+   -1.0775,
+   0.0
+  ],
+  "exterior_bbox_max": [
+   0.992,
+   1.0775,
+   1.475
+  ]
+ },
+ "glb": {
+  "accord_exterior_light.glb": {
+   "bytes": 4090096,
+   "objects": 143,
+   "meshes": 130,
+   "nodes_with_part_id": 143,
+   "all_meshes_have_part_id": true,
+   "bbox_min": [
+    -3.974,
+    -1.0775,
+    0.0
+   ],
+   "bbox_max": [
+    0.992,
+    1.0775,
+    1.475
+   ],
+   "actions": [
+    "OPEN_door_front_L",
+    "OPEN_door_front_R",
+    "OPEN_door_rear_L",
+    "OPEN_door_rear_R",
+    "OPEN_fuel",
+    "OPEN_hood",
+    "OPEN_trunk",
+    "STEER_FL",
+    "STEER_FR"
+   ],
+   "glass_or_lens_materials": [
+    {
+     "name": "Glass - green tint",
+     "alpha": 0.28,
+     "transmission": 0.9,
+     "alpha_linked": false
+    },
+    {
+     "name": "Lamp lens - clear polycarbonate",
+     "alpha": 0.25,
+     "transmission": 0.95,
+     "alpha_linked": false
+    },
+    {
+     "name": "Lamp lens - red",
+     "alpha": 0.75,
+     "transmission": 0.6,
+     "alpha_linked": false
+    }
+   ],
+   "sample_extras": {
+    "part_id": "EXT-APILLAR-L",
+    "evidence_status": "oem_documented",
+    "side": "left (driver)"
+   },
+   "bbox_matches_blend_within_1mm": true,
+   "orientation_check": {
+    "nose_is_plus_x": true,
+    "roof_is_plus_z": true,
+    "width_is_y": true
+   }
+  },
+  "sys_10_exterior.glb": {
+   "bytes": 3670008,
+   "objects": 101,
+   "meshes": 94,
+   "nodes_with_part_id": 101,
+   "all_meshes_have_part_id": true,
+   "bbox_min": [
+    -3.974,
+    -1.0775,
+    0.18
+   ],
+   "bbox_max": [
+    0.992,
+    1.0775,
+    1.475
+   ],
+   "actions": [
+    "OPEN_door_front_L",
+    "OPEN_door_front_R",
+    "OPEN_door_rear_L",
+    "OPEN_door_rear_R",
+    "OPEN_fuel",
+    "OPEN_hood",
+    "OPEN_trunk"
+   ],
+   "glass_or_lens_materials": [
+    {
+     "name": "Glass - green tint",
+     "alpha": 0.28,
+     "transmission": 0.9,
+     "alpha_linked": false
+    },
+    {
+     "name": "Lamp lens - clear polycarbonate",
+     "alpha": 0.25,
+     "transmission": 0.95,
+     "alpha_linked": false
+    },
+    {
+     "name": "Lamp lens - red",
+     "alpha": 0.75,
+     "transmission": 0.6,
+     "alpha_linked": false
+    }
+   ],
+   "sample_extras": {
+    "part_id": "EXT-APILLAR-L",
+    "evidence_status": "oem_documented",
+    "side": "left (driver)"
+   }
+  },
+  "sys_20_structure.glb": {
+   "bytes": 42868,
+   "objects": 24,
+   "meshes": 24,
+   "nodes_with_part_id": 24,
+   "all_meshes_have_part_id": true,
+   "bbox_min": [
+    -3.925,
+    -0.87,
+    0.188
+   ],
+   "bbox_max": [
+    0.93,
+    0.87,
+    1.35
+   ],
+   "actions": [],
+   "glass_or_lens_materials": [],
+   "sample_extras": {
+    "part_id": "STR-BPILLAR-IN-L",
+    "evidence_status": "approximate",
+    "side": "left (driver)"
+   }
+  },
+  "sys_30_cabin.glb": {
+   "bytes": 202864,
+   "objects": 61,
+   "meshes": 60,
+   "nodes_with_part_id": 61,
+   "all_meshes_have_part_id": true,
+   "bbox_min": [
+    -3.905,
+    -0.815,
+    0.27
+   ],
+   "bbox_max": [
+    -0.82,
+    0.815,
+    1.435
+   ],
+   "actions": [],
+   "glass_or_lens_materials": [],
+   "sample_extras": {
+    "part_id": "CAB-SHIFTER",
+    "evidence_status": "oem_documented",
+    "side": "centre"
+   }
+  },
+  "sys_40_engine.glb": {
+   "bytes": 156300,
+   "objects": 41,
+   "meshes": 40,
+   "nodes_with_part_id": 41,
+   "all_meshes_have_part_id": true,
+   "bbox_min": [
+    -0.345,
+    -0.545,
+    0.1737
+   ],
+   "bbox_max": [
+    0.69,
+    0.7,
+    0.9195
+   ],
+   "actions": [],
+   "glass_or_lens_materials": [],
+   "sample_extras": {
+    "part_id": "ENG-ACCOMP",
+    "evidence_status": "oem_documented",
+    "side": "right (passenger)"
+   }
+  },
+  "sys_45_engine_cutaway_timing.glb": {
+   "bytes": 320260,
+   "objects": 75,
+   "meshes": 73,
+   "nodes_with_part_id": 75,
+   "all_meshes_have_part_id": true,
+   "bbox_min": [
+    -0.0789,
+    -0.325,
+    0.1976
+   ],
+   "bbox_max": [
+    0.3226,
+    0.175,
+    0.8584
+   ],
+   "actions": [],
+   "glass_or_lens_materials": [],
+   "sample_extras": {
+    "part_id": "BAL-GUIDE",
+    "evidence_status": "oem_documented",
+    "side": "right (passenger)"
+   }
+  },
+  "sys_50_transaxle_axles.glb": {
+   "bytes": 68016,
+   "objects": 18,
+   "meshes": 18,
+   "nodes_with_part_id": 18,
+   "all_meshes_have_part_id": true,
+   "bbox_min": [
+    -0.13,
+    -0.6676,
+    0.2
+   ],
+   "bbox_max": [
+    0.36,
+    0.6688,
+    0.7505
+   ],
+   "actions": [],
+   "glass_or_lens_materials": [],
+   "sample_extras": {
+    "part_id": "TA-DIPSTICK",
+    "evidence_status": "oem_documented",
+    "side": "left (driver)"
+   }
+  },
+  "sys_55_transaxle_explanatory.glb": {
+   "bytes": 354676,
+   "objects": 31,
+   "meshes": 30,
+   "nodes_with_part_id": 31,
+   "all_meshes_have_part_id": true,
+   "bbox_min": [
+    0.03,
+    0.15,
+    -0.05
+   ],
+   "bbox_max": [
+    0.37,
+    2.72,
+    1.37
+   ],
+   "actions": [],
+   "glass_or_lens_materials": [],
+   "sample_extras": {
+    "part_id": "ATX-19",
+    "evidence_status": "oem_documented",
+    "side": "centre"
+   }
+  },
+  "sys_60_chassis.glb": {
+   "bytes": 1378720,
+   "objects": 112,
+   "meshes": 106,
+   "nodes_with_part_id": 112,
+   "all_meshes_have_part_id": true,
+   "bbox_min": [
+    -3.1322,
+    -0.9025,
+    0.0
+   ],
+   "bbox_max": [
+    0.6,
+    0.9025,
+    0.955
+   ],
+   "actions": [
+    "STEER_FL",
+    "STEER_FR"
+   ],
+   "glass_or_lens_materials": [],
+   "sample_extras": {
+    "part_id": "CHS-VSA",
+    "evidence_status": "oem_documented",
+    "side": "left (driver)"
+   }
+  },
+  "sys_70_underbody_systems.glb": {
+   "bytes": 113824,
+   "objects": 35,
+   "meshes": 35,
+   "nodes_with_part_id": 35,
+   "all_meshes_have_part_id": true,
+   "bbox_min": [
+    -3.9755,
+    -0.78,
+    0.173
+   ],
+   "bbox_max": [
+    0.78,
+    0.8922,
+    0.9481
+   ],
+   "actions": [],
+   "glass_or_lens_materials": [],
+   "sample_extras": {
+    "part_id": "ELE-BATTERY",
+    "evidence_status": "oem_documented",
+    "side": "left (driver)"
+   }
+  },
+  "sys_80_schematic_overlays.glb": {
+   "bytes": 206376,
+   "objects": 25,
+   "meshes": 25,
+   "nodes_with_part_id": 25,
+   "all_meshes_have_part_id": true,
+   "bbox_min": [
+    -3.6038,
+    -0.7226,
+    0.2553
+   ],
+   "bbox_max": [
+    0.7017,
+    0.7722,
+    0.989
+   ],
+   "actions": [],
+   "glass_or_lens_materials": [],
+   "sample_extras": {
+    "part_id": "SCH-AC",
+    "evidence_status": "oem_documented",
+    "side": "centre"
+   }
+  }
+ }
+}

@@ -29,10 +29,15 @@ R["blend"] = dict(
 )
 # explode driver round-trip
 probe = next(o for o in obs if o.get("part_id") == "EXT-HOOD")
-sc["explode"] = 1.0; sc.frame_set(1); bpy.context.view_layer.update()
-d1 = probe.delta_location.copy()
-sc["explode"] = 0.0; bpy.context.view_layer.update()
-d0 = probe.delta_location.copy()
+def world_pos():
+    dg = bpy.context.evaluated_depsgraph_get()
+    return probe.evaluated_get(dg).matrix_world.translation.copy()
+sc["explode"] = 0.0; sc.update_tag(); bpy.context.view_layer.update()
+p0 = world_pos()
+sc["explode"] = 1.0; sc.update_tag(); bpy.context.view_layer.update()
+d1 = world_pos() - p0
+sc["explode"] = 0.0; sc.update_tag(); bpy.context.view_layer.update()
+d0 = world_pos() - p0
 R["blend"]["explode_hood_delta_at_1"] = [round(v, 3) for v in d1]
 R["blend"]["explode_hood_delta_at_0"] = [round(v, 3) for v in d0]
 R["blend"]["explode_reversible"] = d0.length < 1e-6 and d1.length > 0.1
