@@ -139,6 +139,19 @@ SOURCES = {
         establishes="main journals 55.0 mm x5, rod journals 48.0 mm, big end 51.0 mm, bore 87.01, piston 86.98, valve stems 5.48/5.455 mm"),
     "CH_SPEC_AT": dict(title="CHARM: A/T Clutch Specification(s)", url=CHARM + "Specifications/Mechanical%20Specifications/Automatic%20Transmission%2FTransaxle/Clutch%20Specification%28s%29/",
         variant="5AT", establishes="friction disc 1.94 mm; steel plate 1.6 mm (1st,3rd) / 2.0 mm (2nd,4th,5th); end plates 2.1-3.4 mm. Plate COUNTS not given."),
+    "CH_ID": dict(title="CHARM: VIN, Engine, (Motor), And Transmission Numbers, And Paint Codes (4-door)",
+        url=CHARM + "Engine%2C%20Cooling%20and%20Exhaust/Engine/Application%20and%20ID/VIN%2C%20Engine%2C%20%28Motor%29%2C%20And%20Transmission%20Numbers%2C%20And%20Paint%20Codes%20%284-door%29/",
+        variant="2012 Accord 4-door", establishes="engine K24Z2 serial 5000001- (std) / 5500001- (PZEV); 5AT type B90A; USA 4-door paint codes "
+        "NH-731P, NH-578, NH-700M, NH-737M, B-536P, B-564M, R-548P, YR-587M"),
+    "HPN_COVERPHOTO": dict(title="HondaPartsNow catalog photos of 'Trim, Wheel (16\")' (LX KL 5AT wheel disk group)",
+        url="https://www.hondapartsnow.com/parts-list/2012-honda-accord--4dr_lx-kl_5at/chassis/wheel_disk.html", variant="KL catalog",
+        establishes="cover design: silver, 10 swept spokes/windows, 5 lug openings, centre H (photo, not dimensions)"),
+    "WEB_WHEELFIT": dict(title="Wheel-fitment references (wheel-sizes.com, getjerry.com) for the 2012 Accord",
+        url="https://wheel-sizes.com/bolt-pattern/honda/accord/2012/", variant="2012 Accord (all trims)",
+        establishes="5 x 114.3 mm PCD, 64.1 mm centre bore, M12 x 1.5 nuts - third-party, mutually consistent; LX offset NOT found"),
+    "WEB_K24ROD": dict(title="MAHLE Honda/Acura K24 sheet + aftermarket K24 rod listings",
+        url="https://www.mahle.com/media/usa/motorsports/honda-acura-k24-webpage.pdf", variant="K24 family (not Z2-specific)",
+        establishes="rod 152 mm centre-to-centre, piston compression height 30 mm, pin 22 mm; K24 block deck 231.5 mm (third-party)"),
     "DERIVED": dict(title="Derived from sourced values (arithmetic shown in limitation field)", url="",
         variant="-", establishes="derived quantity"),
     "NONE": dict(title="No source yet - placeholder volume", url="", variant="-", establishes="nothing"),
@@ -204,6 +217,17 @@ BAL_DRIVEN_T = 17            # HPN_OILPUMP
 AT_RATIOS = dict(first=2.652, second=1.517, third=1.037, fourth=0.738, fifth=0.537, reverse=2.000, final=4.44)  # HN2012 LX
 
 CURB_WEIGHT_KG = 3279 * 0.45359237   # LX 5AT (HN2012)
+AT_TYPE = "B90A"             # CH_ID
+WHEEL_PCD = 0.1143           # WEB_WHEELFIT (third-party, consistent)
+WHEEL_CB = 0.0641
+ROD_LEN = 0.152              # WEB_K24ROD (third-party)
+PISTON_CH = 0.030
+DECK_H = 0.2315
+# 2012 USA 4-door factory colours (CH_ID). RGB is an APPROXIMATE appearance, not a paint match.
+PAINTS = {"NH-731P": ("Crystal Black Pearl", (0.012, 0.012, 0.016), 0.55), "NH-578": ("Taffeta White", (0.82, 0.82, 0.80), 0.1),
+          "NH-700M": ("Alabaster Silver Metallic", (0.60, 0.61, 0.62), 0.8), "NH-737M": ("Polished Metal Metallic", (0.26, 0.26, 0.27), 0.8),
+          "B-536P": ("Royal Blue Pearl", (0.02, 0.045, 0.14), 0.6), "B-564M": ("Celestial Blue Metallic", (0.28, 0.37, 0.48), 0.8),
+          "R-548P": ("Basque Red Pearl II", (0.32, 0.015, 0.03), 0.6), "YR-587M": ("Dark Amber Metallic", (0.22, 0.14, 0.085), 0.8)}
 
 # Factory vs observed ride height: no owner measurement supplied yet.
 RIDE_HEIGHT_NOTE = ("Height 58.1 in is a factory curb figure; your car's fender-arch-to-ground at each corner "

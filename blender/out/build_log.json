@@ -1,5 +1,5 @@
 {
- "build_seconds": 7.9,
+ "build_seconds": 7.0,
  "parts": 544,
  "objects": 642,
  "explode_drivers": 693,
@@ -52,7 +52,7 @@
   }
  },
  "manifest_rows": 544,
- "blend_bytes": 4192459,
+ "blend_bytes": 4318147,
  "exports": {
   "accord_exterior_light.glb": {
    "collections": [
@@ -60,7 +60,7 @@
     "60.1_Wheels_Tires"
    ],
    "objects": 155,
-   "bytes": 4419328
+   "bytes": 4727676
   },
   "sys_10_exterior.glb": {
    "collections": [
@@ -90,7 +90,7 @@
     "40.2_Engine_Bay_Accessories"
    ],
    "objects": 41,
-   "bytes": 156300
+   "bytes": 156352
   },
   "sys_45_engine_cutaway_timing.glb": {
    "collections": [
@@ -99,7 +99,7 @@
     "40.5_Engine_Cutaway_Shells"
    ],
    "objects": 75,
-   "bytes": 320732
+   "bytes": 320984
   },
   "sys_50_transaxle_axles.glb": {
    "collections": [
@@ -121,7 +121,7 @@
     "60_CHASSIS"
    ],
    "objects": 112,
-   "bytes": 1379116
+   "bytes": 1687684
   },
   "sys_70_underbody_systems.glb": {
    "collections": [
@@ -138,5 +138,5 @@
    "bytes": 224364
   }
  },
- "total_seconds": 43.6
+ "total_seconds": 43.0
 }

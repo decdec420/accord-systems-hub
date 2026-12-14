@@ -102,11 +102,11 @@ w("- On-device load time and frame-rate (no device available here).\n- Overlays 
 
 w("## 7. Remaining evidence gaps, ranked by effect on accuracy\n")
 gaps = [
-    ("Emissions label under the hood (PZEV or not) + spark-plug part number", "Selects the PZEV / Except-PZEV head, timing and plug variant and the KA/KL parts set"),
+    ("First digits of the engine serial stamped on the front of the block (K24Z2-50... = standard, 55... = PZEV) or the under-hood emission label", "Selects the PZEV / Except-PZEV head, timing and plug variant and the KA/KL parts set"),
     ("Square-on photos (front, rear, both sides) with a tape on the ground, plus front-wheel-centre to bumper-face and rear-wheel-centre to bumper-face",
      "Fixes the overhang split (currently estimated) and the whole silhouette: hood, belt, roof and deck curves"),
     ("Fender-arch-to-ground and wheel-centre-to-ground at all four corners", "Replaces the estimated 316 mm static radius and factory ride height"),
-    ("Door-jamb label: paint code only (cover the VIN)", "Paint colour (currently a neutral placeholder)"),
+    ("Door-jamb label: paint code only (cover the VIN). One of the 8 factory codes is already modelled", "Paint colour (currently a neutral placeholder)"),
     ("Each wheel and sidewall (brand, size, DOT week; cover design)", "Tires, wheel covers and wear"),
     ("Engine bay from front, left, right and above (hood open)", "Battery, fuse box, VSA modulator, airbox, intake hose (replaced), resonator and accessory positions"),
     ("Close-ups of the replaced starter, intake hose and downstream O2 sensor (brand/label)", "Replaced-part geometry (yellow placeholders now)"),

@@ -9,6 +9,7 @@ GEOMETRY = ("dimensioned", "approximate", "placeholder", "schematic")
 LAYERS = ("observed", "factory", "future", "explanatory", "datum")
 
 PARTS = {}          # part_id -> record (written to parts_manifest)
+PAINT_CODE = [None]  # set by build_accord.py --paint CODE (default: unconfirmed placeholder)
 _COLL = {}
 
 # ---------------------------------------------------------------------------
@@ -132,7 +133,13 @@ def mat(name, color, metal=0.0, rough=0.5, alpha=1.0, transmission=0.0, coat=0.0
 def materials():
     """Material library.  Paint colour is UNCONFIRMED until the door-jamb paint code or a photo is supplied."""
     M = {}
-    M["paint"] = mat("PAINT_UNCONFIRMED (clear-coat, neutral grey placeholder)", (0.42, 0.44, 0.46), 0.6, 0.28, coat=1.0)
+    from . import datums as _D
+    M["paint_unconfirmed"] = mat("PAINT_UNCONFIRMED (clear-coat, neutral grey placeholder)", (0.42, 0.44, 0.46), 0.6, 0.28, coat=1.0)
+    for code, (nm, rgb, metal) in _D.PAINTS.items():
+        pm = mat(f"PAINT {code} {nm}", rgb, metal, 0.3, coat=1.0)
+        pm["paint_code"] = code
+        M["paint_" + code] = pm
+    M["paint"] = M.get("paint_" + (PAINT_CODE[0] or ""), M["paint_unconfirmed"])
     M["black_plastic"] = mat("Coated plastic - black textured", (0.025, 0.025, 0.027), 0.0, 0.7)
     M["gloss_black"] = mat("Coated plastic - gloss black", (0.035, 0.035, 0.04), 0.0, 0.2, coat=0.5)
     M["chrome"] = mat("Chrome plate", (0.9, 0.9, 0.92), 1.0, 0.08)

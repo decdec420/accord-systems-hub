@@ -62,7 +62,7 @@
  },
  "glb": {
   "accord_exterior_light.glb": {
-   "bytes": 4419328,
+   "bytes": 4727676,
    "objects": 155,
    "meshes": 142,
    "nodes_with_part_id": 155,
@@ -220,7 +220,7 @@
    }
   },
   "sys_40_engine.glb": {
-   "bytes": 156300,
+   "bytes": 156352,
    "objects": 41,
    "meshes": 40,
    "nodes_with_part_id": 41,
@@ -244,7 +244,7 @@
    }
   },
   "sys_45_engine_cutaway_timing.glb": {
-   "bytes": 320732,
+   "bytes": 320984,
    "objects": 75,
    "meshes": 73,
    "nodes_with_part_id": 75,
@@ -316,19 +316,19 @@
    }
   },
   "sys_60_chassis.glb": {
-   "bytes": 1379116,
+   "bytes": 1687684,
    "objects": 112,
    "meshes": 106,
    "nodes_with_part_id": 112,
    "all_meshes_have_part_id": true,
    "bbox_min": [
     -3.1322,
-    -0.9025,
+    -0.9276,
     0.0
    ],
    "bbox_max": [
     0.6,
-    0.9025,
+    0.9276,
     0.9386
    ],
    "actions": [

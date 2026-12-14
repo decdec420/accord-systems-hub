@@ -87,6 +87,21 @@ the engine-bay layout and the chassis links are still approximate (see QA report
   needs a Trimble sign-in, so it was not downloaded. If you download it yourself, I can check its licence and origin and use it as a
   shape reference against the factory outline.
 
+### Added in revision 3: deeper search
+
+| ID | Source | Establishes |
+|---|---|---|
+| CH_ID | [CHARM: VIN, Engine, (Motor), And Transmission Numbers, And Paint Codes (4-door)](https://charm.li/Honda/2012/Accord%20L4-2.4L/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Application%20and%20ID/VIN%2C%20Engine%2C%20%28Motor%29%2C%20And%20Transmission%20Numbers%2C%20And%20Paint%20Codes%20%284-door%29/) | **Engine serial K24Z2-5000001… = standard; K24Z2-5500001… = PZEV**, so the stamped engine number settles your emissions variant without the VIN. **5AT type = B90A.** USA 4-door paints: NH-731P Crystal Black Pearl, NH-578 Taffeta White, NH-700M Alabaster Silver Metallic, NH-737M Polished Metal Metallic, B-536P Royal Blue Pearl, B-564M Celestial Blue Metallic, R-548P Basque Red Pearl II, YR-587M Dark Amber Metallic. All eight are in the .blend. The material RGB values approximate each colour's look; they aren't a paint match. |
+| HPN_COVERPHOTO | HondaPartsNow catalog photos of "Trim, Wheel (16\")" in the LX wheel-disk group | Cover design: silver, 10 swept spokes/windows, 5 lug openings, centre H. Modelled from the photo; it has no dimensions. |
+| WEB_WHEELFIT | [wheel-sizes.com](https://wheel-sizes.com/bolt-pattern/honda/accord/2012/), [getjerry.com](https://getjerry.com/car-repair/2012-honda-accord-bolt-pattern) | 5 × 114.3 mm PCD, 64.1 mm centre bore, M12 × 1.5. Third-party, but mutually consistent. **No source found for LX wheel offset.** |
+| WEB_K24ROD | [MAHLE Honda/Acura K24 sheet](https://www.mahle.com/media/usa/motorsports/honda-acura-k24-webpage.pdf), [SpeedFactory K24 rods](https://www.hybrid-racing.com/products/speedfactory-h-beam-connecting-rods-k24) | Rod 152 mm centre-to-centre, piston compression height 30 mm, pin 22 mm (matches CHARM's 21.97 mm small end). K24 deck 231.5 mm (K24 family, not stated for the Z2). |
+
+Searched but **not usable**:
+- AutomotiveTouchup lists Honda's whole paint catalogue, not this car's.
+- Cars.com's "LX colours" are generic, non-Honda names.
+- No public source gave a 2012 U.S. ground clearance. One gave 120 mm, but for the Australian-market car, which is a different body.
+- Bore spacing and LX wheel offset were not found.
+
 ## Variant checks
 
 | Question | Status | Evidence |
@@ -96,6 +111,6 @@ the engine-bay layout and the chassis links are still approximate (see QA report
 | 5AT, not MT | ✔ | MT-only entries excluded (clutch fluid, M/T transaxle pages) |
 | LX, not LX-P/SE/EX/EX-L | ✔ | LX-only facts: steel wheels + full covers, 62.6 in track, non-heated mirrors, driver-only auto window, 160 W 1CD audio |
 | 2011–12 face-lift front/rear vs 2008–10 | partly | Lamp outlines and overall length (4,950 = 2011–12) come from the factory drawing; grille detail is still a placeholder. |
-| **Emissions: PZEV (KL?) vs ULEV-2 (KA?)** | **UNCONFIRMED** | HN2012: AT 4-cylinder cars are PZEV in CA/ZEV states. OM gives different plugs per variant. CHARM splits head/timing pages. The repo catalog is **KL**. The KA/KL ↔ ULEV/PZEV mapping is *inferred* from KL having no V6. **Confirm from the under-hood emission label (PZEV or not) or your plug part number.** |
+| **Emissions: PZEV (KL?) vs ULEV-2 (KA?)** | **UNCONFIRMED. Check the engine serial (CH_ID): 50xxxxx = standard, 55xxxxx = PZEV** | HN2012: AT 4-cylinder cars are PZEV in CA/ZEV states. OM gives different plugs per variant. CHARM splits head/timing pages. The repo catalog is **KL**. The KA/KL ↔ ULEV/PZEV mapping is *inferred* from KL having no V6. **Confirm from the under-hood emission label (PZEV or not) or your plug part number.** |
 | Replaced parts | owner notes | Starter, intake hose (air flow tube) and secondary HO₂S are shown yellow. Brand and appearance are unknown. |
 | Replacement CV axles | **not assumed installed** | Factory-pattern axles are modelled, and the manifest notes "purchased, installation not confirmed". |

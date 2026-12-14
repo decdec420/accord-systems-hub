@@ -2,7 +2,7 @@
 
 **Milestone reached: A complete. B: the exterior silhouette is now TRACED from Honda's 4-door body dimension drawing (CHARM, about +/-5 mm: profile, plan, greenhouse, door cuts, lamps). Interior, engine bay and chassis are still blockout fidelity. C started (sourced cutaways for timing/balancer, 5AT gear-train order, axles and exhaust sensors, crank/piston/brake-disc dimensions from CHARM spec tables).** This is a visual learning reference, not certified CAD, machining or repair data. No owner photos or measurements were supplied, so nothing is `measured` or `seen` on your car yet.
 
-Build: Blender 4.5.17 LTS headless, 544 tagged parts, 642 objects, 693 explode drivers, build 7.9 s, total incl. renders/exports 43.6 s.
+Build: Blender 4.5.17 LTS headless, 544 tagged parts, 642 objects, 693 explode drivers, build 7.0 s, total incl. renders/exports 43.0 s.
 
 ## 1. Measured (model) vs target dimensions
 
@@ -53,7 +53,7 @@ Zero deltas on L/W/H/wheelbase/track are **by construction**. Overhangs, wheel-c
 | Suspension | 0 | 12 | 8 | 12 | 32 / 0 / 0 |
 | Transaxle | 0 | 4 | 0 | 34 | 38 / 0 / 0 |
 | Washer | 0 | 0 | 1 | 0 | 1 / 0 / 0 |
-| Wheels | 9 | 25 | 8 | 0 | 42 / 0 / 0 |
+| Wheels | 9 | 29 | 4 | 0 | 42 / 0 / 0 |
 
 Evidence totals: {'oem_documented': 488, 'approximate': 55, 'unknown': 1}. Layers: {'factory': 404, 'explanatory': 125, 'datum': 10, 'observed': 4, 'future': 1}.
 
@@ -96,7 +96,7 @@ All open poses are free of penetration. The remaining closed-pose crossings are 
 
 | GLB | Size (KB) | Meshes | Nodes with part_id | All meshes tagged | Bbox = blend (1 mm) | Orientation | Animations | Glass/lens alpha, transmission |
 |---|---:|---:|---:|---|---|---|---:|---|
-| accord_exterior_light.glb | 4316 | 142 | 155 | True | True | {'nose_is_plus_x': True, 'roof_is_plus_z': True, 'width_is_y': True} | 9 | 0.28/0.9, 0.25/0.95 |
+| accord_exterior_light.glb | 4617 | 142 | 155 | True | True | {'nose_is_plus_x': True, 'roof_is_plus_z': True, 'width_is_y': True} | 9 | 0.28/0.9, 0.25/0.95 |
 | sys_10_exterior.glb | 3905 | 106 | 113 | True | - | - | 7 | 0.28/0.9, 0.25/0.95 |
 | sys_20_structure.glb | 42 | 24 | 24 | True | - | - | 0 | - |
 | sys_30_cabin.glb | 201 | 60 | 65 | True | - | - | 0 | - |
@@ -104,7 +104,7 @@ All open poses are free of penetration. The remaining closed-pose crossings are 
 | sys_45_engine_cutaway_timing.glb | 313 | 73 | 75 | True | - | - | 0 | - |
 | sys_50_transaxle_axles.glb | 66 | 18 | 18 | True | - | - | 0 | - |
 | sys_55_transaxle_explanatory.glb | 346 | 30 | 31 | True | - | - | 0 | - |
-| sys_60_chassis.glb | 1347 | 106 | 112 | True | - | - | 2 | - |
+| sys_60_chassis.glb | 1648 | 106 | 112 | True | - | - | 2 | - |
 | sys_70_underbody_systems.glb | 109 | 35 | 35 | True | - | - | 0 | - |
 | sys_80_schematic_overlays.glb | 219 | 29 | 29 | True | - | - | 0 | - |
 
@@ -121,10 +121,10 @@ glTF is Y-up: Blender (x, y, z) -> glTF (x, z, -y), so the driver side is glTF -
 
 | # | Smallest useful photo / measurement | What it fixes |
 |---|---|---|
-| 1 | Emissions label under the hood (PZEV or not) + spark-plug part number | Selects the PZEV / Except-PZEV head, timing and plug variant and the KA/KL parts set |
+| 1 | First digits of the engine serial stamped on the front of the block (K24Z2-50... = standard, 55... = PZEV) or the under-hood emission label | Selects the PZEV / Except-PZEV head, timing and plug variant and the KA/KL parts set |
 | 2 | Square-on photos (front, rear, both sides) with a tape on the ground, plus front-wheel-centre to bumper-face and rear-wheel-centre to bumper-face | Fixes the overhang split (currently estimated) and the whole silhouette: hood, belt, roof and deck curves |
 | 3 | Fender-arch-to-ground and wheel-centre-to-ground at all four corners | Replaces the estimated 316 mm static radius and factory ride height |
-| 4 | Door-jamb label: paint code only (cover the VIN) | Paint colour (currently a neutral placeholder) |
+| 4 | Door-jamb label: paint code only (cover the VIN). One of the 8 factory codes is already modelled | Paint colour (currently a neutral placeholder) |
 | 5 | Each wheel and sidewall (brand, size, DOT week; cover design) | Tires, wheel covers and wear |
 | 6 | Engine bay from front, left, right and above (hood open) | Battery, fuse box, VSA modulator, airbox, intake hose (replaced), resonator and accessory positions |
 | 7 | Close-ups of the replaced starter, intake hose and downstream O2 sensor (brand/label) | Replaced-part geometry (yellow placeholders now) |

@@ -39,6 +39,8 @@ python3 tools/make_qa_report.py ./out
 
 `accord/profile_data.py` holds the traced factory outline. To regenerate it, save the drawing from the CHARM page named in
 `tools/trace_charm_body.py` and run `python3 tools/trace_charm_body.py <drawing.png>`.
+`--paint NH-700M` (or any of NH-731P, NH-578, NH-737M, B-536P, B-564M, R-548P, YR-587M) bakes your factory colour.
+The default is a neutral "unconfirmed" grey; the Accord sidebar panel can switch colour too.
 `--no-render` and `--no-export` skip those stages. A full run takes about 1 minute on 4 CPU cores. The build is
 deterministic: part IDs are written in the code, not generated, so they stay stable between builds and exports.
 Edit dimensions in `accord/datums.py`. Every value there names its source or is marked APPROX.

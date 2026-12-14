@@ -24,6 +24,9 @@ from accord import core as C, datums as D, body, chassis, powertrain, systems, c
 def args():
     a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     out = os.path.abspath(a[a.index("--out") + 1]) if "--out" in a else os.path.join(HERE, "out")
+    if "--paint" in a:
+        C.PAINT_CODE[0] = a[a.index("--paint") + 1].upper()
+        assert C.PAINT_CODE[0] in D.PAINTS, f"unknown paint code; choose from {list(D.PAINTS)}"
     return out, "--no-render" not in a, "--no-export" not in a
 
 

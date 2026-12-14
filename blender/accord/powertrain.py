@@ -36,7 +36,8 @@ def build_engine(M):
     src = ("OM412", "HN2012")
     yb0, yb1 = -0.235, 0.235          # block ends along crank axis (local y), chain end at -y (right side)
     parts = [
-        ("ENG-BLOCK", "Cylinder block (aluminium)", (0, 0, 0.075), (0.30, yb1 - yb0, 0.31), "alu_cast", "oem_documented", "Aluminium alloy block (HN2012)"),
+        ("ENG-BLOCK", "Cylinder block (aluminium)", (0, 0, D.DECK_H - 0.155), (0.30, yb1 - yb0, 0.31), "alu_cast", "oem_documented",
+         "Aluminium alloy block (HN2012); deck 231.5 mm above crank (WEB_K24ROD, K24 family)"),
         ("ENG-HEAD", "Cylinder head (DOHC 16V)", (0, 0, 0.30), (0.25, 0.46, 0.14), "alu_cast", "oem_documented", "DOHC i-VTEC 16-valve (HN2012)"),
         ("ENG-HEADCOVER", "Cylinder head cover", (0, 0.0, 0.40), (0.21, 0.45, 0.06), "engine_cover", "oem_documented",
          "Identity: HPN cylinder_head_cover_l4. Finish/colour unverified"),
@@ -155,14 +156,14 @@ def build_internals(M, root):
         pz = throw * math.cos(a)
         web = child(C.box(f"Crank throw #{i + 1}", (0.05, 0.035, 0.11), (0, y, pz / 2), material=M["steel_bare"]), root)
         pin = child(C.cyl(f"Crankpin #{i + 1}", D.CRANK_PIN_D / 2, 0.04, (0, y, pz), axis="Y", material=M["steel_bare"]), root)
-        rod_len = 0.152  # APPROX (not sourced here)
+        rod_len = D.ROD_LEN  # 152 mm (WEB_K24ROD, third-party)
         pist_z = pz + math.sqrt(max(rod_len ** 2 - 0, 0))
         rod = child(C.tube(f"Connecting rod #{i + 1}", [(0, y, pz), (0, y, pist_z)], 0.012, E, poly=True), root)
-        pist = child(C.cyl(f"Piston #{i + 1}", D.PISTON_D / 2, 0.055, (0, y, pist_z + 0.01), material=M["alu_cast"]), root)
+        pist = child(C.cyl(f"Piston #{i + 1}", D.PISTON_D / 2, 0.055, (0, y, pist_z + D.PISTON_CH - 0.0275), material=M["alu_cast"]), root)
         bore = child(C.cyl(f"Cylinder bore #{i + 1} (liner outline)", D.BORE / 2 + 0.003, 0.20, (0, y, 0.17), material=M["approx_shell"]), root)
         for o, pid, nm, ev, gm, lm in ((web, f"INT-THROW-{i + 1}", f"Crank throw {i + 1}", "approximate", "schematic", "Web shape explanatory"),
                                        (pin, f"INT-CRANKPIN-{i + 1}", f"Crankpin {i + 1} (48.0 mm)", "oem_documented", "approximate", "Pin diameter 48.0 mm sourced (CH_SPEC_ENGINE)"),
-                                       (rod, f"INT-ROD-{i + 1}", f"Connecting rod {i + 1}", "oem_documented", "schematic", "Rod length 152 mm NOT sourced (explanatory)"),
+                                       (rod, f"INT-ROD-{i + 1}", f"Connecting rod {i + 1}", "oem_documented", "schematic", "Rod 152 mm c-c per MAHLE/aftermarket K24 data (WEB_K24ROD), not Honda; beam shape explanatory"),
                                        (pist, f"INT-PISTON-{i + 1}", f"Piston {i + 1} (86.98 mm skirt)", "oem_documented", "approximate", "Skirt 86.98 mm sourced (CH_SPEC_ENGINE); crown/skirt shape simplified"),
                                        (bore, f"INT-BORE-{i + 1}", f"Cylinder {i + 1} bore outline", "oem_documented", "approximate", "Bore 87 mm sourced; spacing 93 mm APPROX")):
             C.tag(o, pid, nm, "Engine", "40.3_Engine_Internals_Cutaway", "C", ev, gm, ("OM412",), f"Cylinder {i + 1} (#1 at chain/right end). TDC shown for 1 & 4.",

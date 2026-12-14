@@ -344,6 +344,17 @@ class ACCORD_OT_labels(bpy.types.Operator):
             if lc.name == "90_LABELS": lc.exclude = not lc.exclude
         return {"FINISHED"}
 
+class ACCORD_OT_paint(bpy.types.Operator):
+    bl_idname = "accord.paint"; bl_label = "Set body paint"
+    code: bpy.props.StringProperty()
+    def execute(self, ctx):
+        new = next((m for m in bpy.data.materials if m.get("paint_code") == self.code), None) or bpy.data.materials.get("PAINT_UNCONFIRMED (clear-coat, neutral grey placeholder)")
+        for o in bpy.data.objects:
+            for sl in getattr(o, "material_slots", []):
+                if sl.material and sl.material.name.startswith("PAINT") and sl.link == "DATA":
+                    sl.material = new
+        return {"FINISHED"}
+
 class ACCORD_PT_panel(bpy.types.Panel):
     bl_label = "2012 Accord LX"; bl_space_type = "VIEW_3D"; bl_region_type = "UI"; bl_category = "Accord"
     def draw(self, ctx):
@@ -355,13 +366,17 @@ class ACCORD_PT_panel(bpy.types.Panel):
         L.operator("accord.pose", text="Full left lock").frame = 60
         L.prop(sc, '["explode"]', text="Explode (staged)", slider=True)
         L.operator("accord.labels", text="Toggle labels")
+        L.label(text="Paint (2012 USA 4-door codes, CHARM)")
+        for m in sorted((m for m in bpy.data.materials if m.get("paint_code")), key=lambda m: m.name):
+            L.operator("accord.paint", text=m.name[6:]).code = m["paint_code"]
+        L.operator("accord.paint", text="Unconfirmed (grey)").code = "NONE"
         o = ctx.active_object
         if o and o.get("part_id"):
             L.separator(); b = L.box()
             for k in ("part_id", "name", "system", "side", "evidence_status", "geometry_status", "layer", "sources", "geometry_limitation"):
                 b.label(text=f"{k}: {o.get(k, '')}"[:120])
 
-for c in (ACCORD_OT_view, ACCORD_OT_pose, ACCORD_OT_labels, ACCORD_PT_panel):
+for c in (ACCORD_OT_view, ACCORD_OT_pose, ACCORD_OT_labels, ACCORD_OT_paint, ACCORD_PT_panel):
     try: bpy.utils.unregister_class(c)
     except Exception: pass
     bpy.utils.register_class(c)

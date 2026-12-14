@@ -7,6 +7,39 @@ from . import core as C
 from . import datums as D
 
 CORNERS = (("FL", 0.0, 1), ("FR", 0.0, -1), ("RL", D.X_RA, 1), ("RR", D.X_RA, -1))
+COVER = [None]
+
+
+def wheel_cover_mesh(M):
+    """16-in full cover after the catalog photo: dished disc, 10 swept windows, 5 lug openings, centre H."""
+    dish = C.revolve("cover dish", [(0.0, 0.026), (0.05, 0.024), (0.10, 0.016), (0.16, 0.008), (D.RIM_D / 2 + 0.012, 0.0),
+                                    (D.RIM_D / 2 + 0.014, -0.006)], axis="Y", seg=96, material=M["wheel_cover"], smooth=True)
+    C.solidify(dish, 0.003, offset=-1.0)
+    cutters = []
+    for k in range(10):
+        a0 = math.radians(36 * k)
+        side_in, side_out = [], []
+        for j in range(9):
+            t = j / 8
+            r = 0.112 + t * 0.078
+            sweep = math.radians(26) * t ** 1.3
+            side_in.append((r, a0 + sweep))
+            side_out.append((r, a0 + sweep + math.radians(9 + 7 * t)))
+        poly = [(r * math.cos(a), r * math.sin(a)) for r, a in side_in + side_out[::-1]]
+        cutters.append(C.extrude_outline(f"cut{k}", poly, 0.12, plane="XY"))
+    for i in range(5):
+        a = 2 * math.pi * i / 5 + math.radians(18)
+        cutters.append(C.cyl(f"lug{i}", 0.017, 0.12, (D.WHEEL_PCD / 2 * math.cos(a), D.WHEEL_PCD / 2 * math.sin(a), 0), axis="Z", seg=20))
+    cut = C.join(cutters, "cover cutters")
+    cut.data.transform(C._axis_matrix("Y"))
+    C.boolean(dish, cut, "DIFFERENCE")
+    bpy.data.objects.remove(cut)
+    badge = C.cyl("cover badge", 0.028, 0.008, (0, 0.028, 0), axis="Y", material=M["chrome"])
+    badge.scale = (1, 1, 0.8)
+    ob = C.join([dish, badge], "cover")
+    me = ob.data
+    bpy.data.objects.remove(ob)
+    return me
 
 
 def _side(sgn):
@@ -70,7 +103,7 @@ def build_wheels(M):
               limit="Design diameter 664 mm, 4 circumferential grooves; tread pattern, sipes and sidewall lettering not modelled",
               explode=(0, sgn * 0.6, 0))
         rim = C.revolve(f"Steel wheel {key}", wheel_profile(), axis="Y", seg=72, material=M["steel_wheel"])
-        disc = C.revolve(f"Wheel disc {key}", [(0.034, 0.03), (0.09, 0.03), (0.13, 0.015), (D.RIM_D / 2 - 0.025, 0.01),
+        disc = C.revolve(f"Wheel disc {key}", [(D.WHEEL_CB / 2, 0.03), (0.09, 0.03), (0.13, 0.015), (D.RIM_D / 2 - 0.025, 0.01),
                                                 (D.RIM_D / 2 - 0.025, 0.016), (0.13, 0.021), (0.09, 0.036), (0.034, 0.036)],
                          axis="Y", seg=64, material=M["steel_wheel"])
         rim = C.join([rim, disc], f"Steel wheel {key}")
@@ -81,22 +114,24 @@ def build_wheels(M):
               "approximate", ("HN2012", "HPN_WHEEL"), "HN2012: 16x6.5 with full covers (LX); HPN: 16X6 1/2J steel, black, TPMS",
               "Steel", f"Wheel/tire {key}", limit="Rim/disc section approximate; offset and PCD not sourced (5-lug assumed)",
               explode=(0, sgn * 0.6, 0))
-        cover = C.revolve(f"Wheel cover {key}", [(0.05, 0.0), (0.12, -0.012), (0.17, -0.02), (D.RIM_D / 2 + 0.012, -0.012),
-                                                  (D.RIM_D / 2 + 0.014, 0.0)], axis="Y", seg=72, material=M["wheel_cover"])
+        if COVER[0] is None:
+            COVER[0] = wheel_cover_mesh(M)
+        cover = bpy.data.objects.new(f"Wheel cover {key}", COVER[0].copy())
+        bpy.context.scene.collection.objects.link(cover)
         cover.location = (xc, yc + sgn * (D.RIM_W / 2 + 0.018), D.WHEEL_Z)
         if sgn < 0:
             cover.rotation_euler = (0, 0, math.pi)
-        C.tag(cover, f"CHS-WHEELCOVER-{key}", "Full wheel cover 16 in", "Wheels", "60.1_Wheels_Tires", side, "oem_documented",
-              "placeholder", ("HN2012", "HPN_WHEEL"), "HN2012 'with Full Covers'; HPN 'Trim, Wheel (16\")'. Spoke design/wear UNVERIFIED.",
-              "Painted PP", f"Wheel/tire {key}", limit="Plain dished disc: real cover spoke/vent pattern needs a photo of each wheel",
-              explode=(0, sgn * 0.85, 0))
+        C.tag(cover, f"CHS-WHEELCOVER-{key}", "Full wheel cover 16 in (10 swept spokes)", "Wheels", "60.1_Wheels_Tires", side, "oem_documented",
+              "approximate", ("HN2012", "HPN_WHEEL", "HPN_COVERPHOTO"), "Design from the catalog photo: 10 swept spokes/windows, 5 lug "
+              "openings, centre H. Whether YOUR car still has these covers (and their condition) is UNVERIFIED.",
+              "Painted PP", f"Wheel/tire {key}", limit="Spoke sweep/depth modelled from a photo, not measured", explode=(0, sgn * 0.85, 0))
         for i in range(5):
             a = 2 * math.pi * i / 5
-            ln = C.cyl(f"Lug nut {key}-{i + 1}", 0.0105, 0.022, (xc + 0.05715 * math.cos(a), yc + sgn * 0.045, D.WHEEL_Z + 0.05715 * math.sin(a)),
+            ln = C.cyl(f"Lug nut {key}-{i + 1}", 0.0105, 0.022, (xc + D.WHEEL_PCD / 2 * math.cos(a), yc + sgn * 0.045, D.WHEEL_Z + D.WHEEL_PCD / 2 * math.sin(a)),
                        axis="Y", seg=6, material=M["steel_bare"])
             C.tag(ln, f"CHS-LUGNUT-{key}-{i + 1}", "Wheel nut (5-lug)", "Wheels", "60.1_Wheels_Tires", side, "oem_documented", "approximate",
-                  ("HPN_WHEEL",), "HPN 'Nut, Wheel'. 114.3 mm PCD is a common published value, NOT verified here.", "Steel",
-                  f"Wheel/tire {key}", limit="PCD/thread unverified", explode=(0, sgn * 0.7, 0))
+                  ("HPN_WHEEL", "WEB_WHEELFIT"), "HPN 'Nut, Wheel'. 5 x 114.3 PCD, M12x1.5 per consistent third-party fitment references.",
+                  "Steel", f"Wheel/tire {key}", limit="PCD third-party (not in Honda docs consulted)", explode=(0, sgn * 0.7, 0))
         valve = C.cyl(f"Valve stem / TPMS {key}", 0.005, 0.04, (xc, yc + sgn * 0.03, D.WHEEL_Z + D.RIM_D / 2 - 0.03), axis="Y",
                       material=M["steel_bare"])
         C.tag(valve, f"CHS-TPMS-{key}", "TPMS sensor/valve", "Wheels", "60.1_Wheels_Tires", side, "oem_documented", "placeholder",
