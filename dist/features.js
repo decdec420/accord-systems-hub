@@ -9,7 +9,7 @@ const ignition=[
  feature('ignition-coils','Ignition Coils','Consistent spark. Smooth power.','DENSO','https://www.densoautoparts.com/','engine--plug_hole_coil_plug_l4','coil',158,528),
  feature('battery','Battery','Trusted starting power for every drive.','Honda OEM',OEM,'electrical_exhaust_heater_fuel--battery_l4','battery',294,528),
  feature('battery-cables','Battery Cables','Strong connections. No surprises.','Honda OEM',OEM,'electrical_exhaust_heater_fuel--battery_l4','cable',429,528),
- feature('starter','Starter Motor','Dependable starts. Built to last.','DENSO','https://www.densoautoparts.com/','engine--starter_motor_mitsuba_l4','starter',565,528),
+ feature('starter','Starter Motor','Mitsuba assembly and mounting hardware.','Mitsuba',OEM,'engine--starter_motor_mitsuba_l4','starter motor assy',565,528),
  feature('starter-relay','Starter Relay','Small part. Big role.','Honda OEM',OEM,'electrical_exhaust_heater_fuel--control_unit_cabin','starter cut',700,528),
  feature('alternator','Alternator','Keeps you charged and on the move.','DENSO','https://www.densoautoparts.com/','engine--alternator_denso_l4','alternator',832,528)
 ];
@@ -17,7 +17,7 @@ const braking=[
  feature('front-brakes','Front Pads & Rotors','Stopping power you can trust.','Akebono','https://www.akebonobrakes.com/','chassis--front_brake','pad set',22,953,126,129),
  feature('rear-brakes','Rear Pads & Rotors','Balanced performance front to back.','Honda OEM',OEM,'chassis--rear_brake','pad',158,953,126,129),
  feature('calipers','Brake Calipers','Precision control. Built for confidence.','ADVICS','https://www.advicsaftermarket.com/','chassis--front_brake','caliper',294,953,126,129),
- feature('brake-fluid','Brake Fluid','Keeps your braking system strong.','Honda DOT 3',OEM,'chassis--brake_master_cylinder_master_power','reserve',429,953,126,129),
+ feature('brake-fluid','Brake reservoir cap','Reservoir cap and master cylinder.','Honda OEM',OEM,'chassis--brake_master_cylinder_master_power','cap, reserve',429,953,126,129),
  feature('brake-hoses','Brake Hoses','Flexible. Durable. Essential.','Honda OEM',OEM,'chassis--brake_lines_vsa','hose',565,953,126,129),
  feature('abs-module','ABS / VSA Module','Advanced safety keeps you in control.','Honda OEM',OEM,'chassis--vsa_modulator','modulator',700,953,126,129),
  feature('parking-brake','Parking Brake Cable','Holds you steady when it matters.','Honda OEM',OEM,'chassis--parking_brake','wire',832,953,126,129)

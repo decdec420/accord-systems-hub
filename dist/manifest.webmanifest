@@ -1,0 +1,41 @@
+{
+  "id": "./",
+  "name": "Accord Hub \u00b7 2012 LX",
+  "short_name": "Accord Hub",
+  "description": "3D Accord, workshop jobs, OEM diagrams and service references.",
+  "start_url": "./",
+  "scope": "./",
+  "background_color": "#f2f5f7",
+  "theme_color": "#11202b",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "./workshop/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./workshop/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Engine bay",
+      "url": "./#bay"
+    },
+    {
+      "name": "Service jobs",
+      "url": "./#jobs"
+    },
+    {
+      "name": "3D car",
+      "url": "./#vehicle"
+    },
+    {
+      "name": "Parts",
+      "url": "./#parts"
+    }
+  ]
+}

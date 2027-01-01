@@ -1,0 +1,40 @@
+@font-face{font-family:Manrope;src:url(../manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+#garage,body{font-family:Manrope,Arial,sans-serif}
+#garage h1,#garage h2,#title{letter-spacing:-.04em;font-weight:800}
+#garage{background:#f2f5f7}
+#gbar,header>.brand,header>.tag,header>.trim{display:none}
+body{grid-template-rows:54px 1fr 31px}
+header{background:#132632;gap:12px;padding:0 15px}
+#jobHome{font-size:13px;padding:9px 12px;background:#284351;color:white}
+header .search{margin-left:auto;max-width:380px}
+#garage .gcard,#garage .jobitem,.walkTile{border-color:#dce4e9}
+#garage .gcard{border-radius:13px}
+#garage .jobjump button{min-height:40px}
+#garage .catalogJump{width:100%;display:flex;align-items:center;gap:12px;border-top:1px solid #e3eaee;margin-top:8px;padding-top:9px;text-align:left;color:#00685e;font-weight:700}
+.catalogJump span:last-child{margin-left:auto;font-size:20px}
+.refBox{background:#ddf5ef;border-radius:6px;min-width:43px;text-align:center;padding:5px;font-size:13px}
+#jobCatalog{color:#006f60}
+#garage .ghalf{margin-bottom:15px}
+#garage .gcard{scroll-margin-top:16px}
+#gbar+.stub{display:none}
+#garageContent{padding-top:19px}
+#garage .gbanner{background:#1b2329}
+#garage .gintro h1{font-size:clamp(26px,3vw,42px)}
+@media(max-width:900px){#jobHome{position:static}}
+@media(max-width:660px){
+ body{grid-template-rows:53px minmax(0,1fr) 25px}
+ header{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:40px;align-content:center;padding:0 10px}
+ #jobHome{display:none}
+ #garageContent{padding-top:10px}
+ #garage .gtitle{display:none}
+ #garage .gcard{scroll-margin-top:8px}
+ #garage .gintro h1{font-size:28px}
+ #garage .gactions .gbtn{font-size:14px}
+ #garage .jobjump{flex-wrap:wrap}
+ #garage .jobjump button{font-size:13px}
+ .tool{min-height:30px}
+}
+#garage #gbar{display:none!important}
+#garage .jobitem img{object-fit:contain}
+#garage .gcard{scroll-margin-top:10px}
+@media (max-width:750px){#garage .gcard{scroll-margin-top:8px}}
